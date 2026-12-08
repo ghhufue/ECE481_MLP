@@ -1,0 +1,156 @@
+
+
+================================================================
+== Synthesis Summary Report of 'mlp'
+================================================================
++ General Information: 
+    * Date:           Wed Nov 25 17:43:14 2026
+    * Version:        2022.1.2 (Build 3605665 on Fri Aug  5 22:53:37 MDT 2022)
+    * Project:        hls_B0
+    * Solution:       solution1 (Vivado IP Flow Target)
+    * Product family: zynq
+    * Target device:  xc7z020-clg400-1
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +-----------------------+------+------+---------+-----------+----------+---------+------+----------+---------+---------+-----------+-----------+-----+
+    |        Modules        | Issue|      | Latency |  Latency  | Iteration|         | Trip |          |         |         |           |           |     |
+    |        & Loops        | Type | Slack| (cycles)|    (ns)   |  Latency | Interval| Count| Pipelined|  BRAM   |   DSP   |     FF    |    LUT    | URAM|
+    +-----------------------+------+------+---------+-----------+----------+---------+------+----------+---------+---------+-----------+-----------+-----+
+    |+ mlp                  |     -|  0.46|     2885|  2.885e+04|         -|     2886|     -|        no|   5 (1%)|   3 (1%)|  802 (~0%)|  1115 (2%)|    -|
+    | o VITIS_LOOP_18_1     |     -|  7.30|       57|    570.000|         3|        -|    19|        no|        -|        -|          -|          -|    -|
+    | o samples             |     -|  7.30|     2880|  2.880e+04|        45|        -|    64|        no|        -|        -|          -|          -|    -|
+    |  o hidden             |     -|  7.30|       38|    380.000|        19|        -|     2|        no|        -|        -|          -|          -|    -|
+    |   + mlp_Pipeline_mac  |     -|  0.60|       15|    150.000|         -|       15|     -|        no|  1 (~0%)|  1 (~0%)|  197 (~0%)|  229 (~0%)|    -|
+    |    o mac              |     -|  7.30|       13|    130.000|         8|        1|     7|       yes|        -|        -|          -|          -|    -|
+    +-----------------------+------+------+---------+-----------+----------+---------+------+----------+---------+---------+-----------+-----------+-----+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* S_AXILITE Interfaces
++------------+------------+---------------+--------+----------+-------------------+
+| Interface  | Data Width | Address Width | Offset | Register | Resource Estimate |
++------------+------------+---------------+--------+----------+-------------------+
+| s_axi_CTRL | 32         | 12            | 24     | 0        | BRAM=4            |
++------------+------------+---------------+--------+----------+-------------------+
+
+* S_AXILITE Registers
++------------+-----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| Interface  | Register  | Offset | Width | Access | Description                      | Bit Fields                                                           |
++------------+-----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| s_axi_CTRL | CTRL      | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_CTRL | GIER      | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                             |
+| s_axi_CTRL | IP_IER    | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                        |
+| s_axi_CTRL | IP_ISR    | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                        |
+| s_axi_CTRL | ap_return | 0x10   | 32    | R      | Data signal of ap_return         |                                                                      |
+| s_axi_CTRL | op        | 0x18   | 32    | W      | Data signal of op                |                                                                      |
+| s_axi_CTRL | n         | 0x20   | 32    | W      | Data signal of n                 |                                                                      |
++------------+-----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------+
+| Interface | Type       | Ports     |
++-----------+------------+-----------+
+| ap_clk    | clock      | ap_clk    |
+| ap_rst_n  | reset      | ap_rst_n  |
+| interrupt | interrupt  | interrupt |
+| ap_ctrl   | ap_ctrl_hs |           |
++-----------+------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+-------------+
+| Argument | Direction | Datatype    |
++----------+-----------+-------------+
+| op       | in        | int         |
+| n        | in        | int         |
+| weights  | in        | int const * |
+| inputs   | in        | int const * |
+| outputs  | out       | int*        |
+| return   | out       | int         |
++----------+-----------+-------------+
+
+* SW-to-HW Mapping
++----------+--------------+----------+-------------------------------------+
+| Argument | HW Interface | HW Type  | HW Info                             |
++----------+--------------+----------+-------------------------------------+
+| op       | s_axi_CTRL   | register | name=op offset=0x18 range=32        |
+| n        | s_axi_CTRL   | register | name=n offset=0x20 range=32         |
+| weights  | s_axi_CTRL   | memory   | name=weights offset=128 range=128   |
+| inputs   | s_axi_CTRL   | memory   | name=inputs offset=2048 range=2048  |
+| outputs  | s_axi_CTRL   | memory   | name=outputs offset=256 range=256   |
+| return   | s_axi_CTRL   | register | name=ap_return offset=0x10 range=32 |
++----------+--------------+----------+-------------------------------------+
+
+
+================================================================
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+  No burst in design
+
+================================================================
+== Bind Op Report
+================================================================
++----------------------------------------+-----+--------+------------+-----+--------+---------+
+| Name                                   | DSP | Pragma | Variable   | Op  | Impl   | Latency |
++----------------------------------------+-----+--------+------------+-----+--------+---------+
+| + mlp                                  | 3   |        |            |     |        |         |
+|   add_ln20_fu_311_p2                   | -   |        | add_ln20   | add | fabric | 0       |
+|   add_ln22_fu_373_p2                   | -   |        | add_ln22   | add | fabric | 0       |
+|   sub_ln33_fu_399_p2                   | -   |        | sub_ln33   | sub | fabric | 0       |
+|   add_ln25_fu_411_p2                   | -   |        | add_ln25   | add | fabric | 0       |
+|   mac_muladd_6ns_12ns_19ns_20_4_1_U12  | 1   |        | mul_ln39   | mul | dsp48  | 3       |
+|   mac_muladd_6ns_12ns_18ns_19_4_1_U11  | 1   |        | mul_ln39_1 | mul | dsp48  | 3       |
+|   mac_muladd_6ns_12ns_18ns_19_4_1_U11  | 1   |        | add_ln39   | add | dsp48  | 3       |
+|   mac_muladd_6ns_12ns_19ns_20_4_1_U12  | 1   |        | add_ln39_1 | add | dsp48  | 3       |
+|   add_ln18_fu_486_p2                   | -   |        | add_ln18   | add | fabric | 0       |
+|  + mlp_Pipeline_mac                    | 1   |        |            |     |        |         |
+|    add_ln27_fu_225_p2                  | -   |        | add_ln27   | add | fabric | 0       |
+|    add_ln33_fu_235_p2                  | -   |        | add_ln33   | add | fabric | 0       |
+|    add_ln34_fu_320_p2                  | -   |        | add_ln34   | add | fabric | 0       |
+|    mac_muladd_12ns_12ns_27ns_27_4_1_U1 | 1   |        | ret_V      | mul | dsp48  | 3       |
+|    mac_muladd_12ns_12ns_27ns_27_4_1_U1 | 1   |        | a_1        | add | dsp48  | 3       |
++----------------------------------------+-----+--------+------------+-----+--------+---------+
+
+
+================================================================
+== Bind Storage Report
+================================================================
++---------------------+------+------+--------+----------+---------+------+---------+
+| Name                | BRAM | URAM | Pragma | Variable | Storage | Impl | Latency |
++---------------------+------+------+--------+----------+---------+------+---------+
+| + mlp               | 5    | 0    |        |          |         |      |         |
+|   h_U               | -    | -    |        | h        | ram_1p  | auto | 1       |
+|   w_V_U             | -    | -    |        | w_V      | ram_s2p | auto | 1       |
+|  + mlp_Pipeline_mac | 1    | 0    |        |          |         |      |         |
+|    mlp_lut_U        | 1    | -    |        | mlp_lut  | rom_1p  | auto | 1       |
++---------------------+------+------+--------+----------+---------+------+---------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Valid Pragma Syntax
++----------------+------------------------------------+---------------------------------------+
+| Type           | Options                            | Location                              |
++----------------+------------------------------------+---------------------------------------+
+| interface      | s_axilite port=return bundle=CTRL  | ../hls/src/mlp.cpp:7 in mlp, return   |
+| interface      | s_axilite port=op bundle=CTRL      | ../hls/src/mlp.cpp:8 in mlp, op       |
+| interface      | s_axilite port=n bundle=CTRL       | ../hls/src/mlp.cpp:9 in mlp, n        |
+| interface      | s_axilite port=weights bundle=CTRL | ../hls/src/mlp.cpp:10 in mlp, weights |
+| interface      | s_axilite port=inputs bundle=CTRL  | ../hls/src/mlp.cpp:11 in mlp, inputs  |
+| interface      | s_axilite port=outputs bundle=CTRL | ../hls/src/mlp.cpp:12 in mlp, outputs |
+| loop_tripcount | min=1 max=64                       | ../hls/src/mlp.cpp:23 in mlp          |
+| pipeline       | II=1                               | ../hls/src/mlp.cpp:29 in mlp          |
++----------------+------------------------------------+---------------------------------------+
+
+

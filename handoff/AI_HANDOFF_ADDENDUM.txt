@@ -1,0 +1,7 @@
+2026-11-25: Codex prepared the team handoff package, portable verification and
+isolated rebuild launchers, dependency lists, Chinese handoff instructions and
+file hashes. Frozen binaries, formal model and original measurements unchanged.
+Packaging checks do not claim a new board test or a completed build on a teammate's
+machine. Follow the retained AI_USAGE and source attribution disclosures for S9.
+
+2026-11-27: model and handoff updated for instructor Fixed weights/labels, with new C/RTL and board logs. See docs/AI_USAGE.txt.

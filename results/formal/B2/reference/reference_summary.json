@@ -1,0 +1,14 @@
+{
+  "correct": 64,
+  "total": 64,
+  "accuracy": 1.0,
+  "config": {
+    "provenance": "INSTRUCTOR_FIXED_20261127",
+    "bits": 16,
+    "frac": 8,
+    "threshold": 128,
+    "equal_positive": true,
+    "profile": "FORMAL_V1",
+    "variant": "B2"
+  }
+}

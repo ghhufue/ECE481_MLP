@@ -1,0 +1,4 @@
+lanes,group_ii,cycles_max,target_clock_ns,LUT_est,FF_est,DSP_est,BRAM18_est,csim,rtl_cosim
+4,1,2051,10,3845,2177,18,10,PASS,PASS
+8,1,1539,10,6439,2703,36,14,PASS,PASS
+16,1,1219,10,9208,6392,72,22,PASS,PASS

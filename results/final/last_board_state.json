@@ -1,0 +1,10 @@
+{
+  "pong": "PONG MLP2 16 8 325000000",
+  "variant": "B1",
+  "model": "INSTRUCTOR_FIXED_20261127",
+  "weights": "OFFICIAL",
+  "samples": 64,
+  "mismatches": 0,
+  "accuracy": "64/64",
+  "physical_power_cycle": "Historical executable proof only"
+}

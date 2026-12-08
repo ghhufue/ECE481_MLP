@@ -1,0 +1,6 @@
+2026-11-24: User explicitly reports instructor permission for AI-assisted implementation, superseding older PDF policy. Codex assists reference model, HLS kernel/testbench, Tcl integration, ARM/host code, debugging and offline experiments. Team must review and explain code; no board results claimed. Retain instructor clarification separately when available.
+
+2026-11-25: Instructor confirmations relayed by user; Codex updates official unsigned model, HLS/SOFT/host, validation, offline DSE, reproducible release and board automation. No report/PPT generated; no board measurements.
+2026-11-25 board phase: Codex performed authorized JTAG downloads, UART checks, independent CSV model audit, board benchmarks, analysis and release freezing. Data/weights/threshold unchanged; actual logs retained. Formal report and slides not generated.
+
+2026-11-27: Codex integrated instructor Fixed starter weights/labels, regenerated references, revalidated existing RTL and unchanged B0/B1 hardware/ELF on board, updated DSE/documentation/packages. Prior data/results archived; no numerical rule or threshold changes.

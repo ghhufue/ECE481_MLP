@@ -1,0 +1,41 @@
+{
+  "method": "Independent direct CSV row/column loops; no shared reference imports. Bias input256; hidden sum>>8; supplied LUT; output sum>>8; >=128; unchanged row order.",
+  "correct": 64,
+  "total": 64,
+  "confusion_true_rows_pred_columns": [
+    [
+      32,
+      0
+    ],
+    [
+      0,
+      32
+    ]
+  ],
+  "reference_mismatches": 0,
+  "first": {
+    "sample": 0,
+    "accumulators": [
+      19074,
+      18187
+    ],
+    "indices": [
+      74,
+      71
+    ],
+    "hidden": [
+      56,
+      53
+    ],
+    "score": 61,
+    "prediction": 0,
+    "label": 0
+  },
+  "source_sha256": {
+    "labels.csv": "c637b01a11030b7264b083cfcbb0ea8a9677d7e5def8c1e867c93c946a023d9d",
+    "sigmoid.csv": "386e3fbe918983fd7110cf029f493fb0046707ed724fdae8f450511143c82e91",
+    "w_hid.csv": "82f50097bdff487d0ef82c569a19153c8545828ba676bc42ad1458a58ff29498",
+    "w_out.csv": "b28bce27e776b033e539e7bc0cf336522aecc8bde3ef2614b8ffdc2d48ef1aa8",
+    "X.csv": "0babd3515b97e70d1b9419a337fd4028b2224d6c890d13fd71e9df8b206e044b"
+  }
+}

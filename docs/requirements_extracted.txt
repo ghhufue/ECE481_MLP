@@ -1,0 +1,1366 @@
+ECE4810J SoC Design
+Fall 2026
+Final Project
+Logistics:
+• This project is a team exercise (3–4 members per team; 8 teams in total across the
+class).
+• Please use the discussion board on Piazza for Q&A.
+• All reports, slides, and code (if available) MUST be submitted to the corresponding
+assignments on Canvas.
+• Internet usage is allowed and encouraged, subject to the Honor Code and AI Usage
+Policy in Section 4.
+• The deadlines are final; no late submission is allowed for this project.
+• Creativity is highly encouraged and will be credited for this project.
+• This is a long document, please make sure you read through it carefully.
+ECE4810J SoC Design | Fall 2026
+1
+Contents
+1
+Project Description
+4
+2
+Project Topic Pool (not in particular order)
+5
+2.1
+Physical Implementation with FPGA and ASIC Flows
+. . . . . . . . . .
+5
+2.2
+Chiplet Partitioning for Scalable SoC Design . . . . . . . . . . . . . . . .
+6
+2.3
+Matrix Multiplication Accelerator . . . . . . . . . . . . . . . . . . . . . .
+9
+2.3.1
+Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+9
+2.3.2
+Tasks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+10
+2.4
+Wishbone Bus Implementation . . . . . . . . . . . . . . . . . . . . . . . .
+10
+2.4.1
+Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+10
+2.4.2
+Architecture & Decoding Requirements . . . . . . . . . . . . . . .
+11
+2.4.3
+Tasks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+11
+2.5
+CORDIC and Phase Detector . . . . . . . . . . . . . . . . . . . . . . . .
+12
+2.5.1
+Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+12
+2.5.2
+CORDIC IP . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+12
+2.5.3
+ZYNQ Demo
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+15
+2.5.4
+Tasks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+16
+2.6
+MLP Neural Network . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+18
+2.6.1
+Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+18
+2.6.2
+Procedure . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+19
+2.6.3
+Sample Data
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+20
+2.7
+Neural Network Quantization
+. . . . . . . . . . . . . . . . . . . . . . . .
+21
+2.7.1
+Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+21
+2.7.2
+Tasks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+22
+2.7.3
+References . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+22
+2.8
+SRAM Generator . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+23
+2.8.1
+Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+23
+2.8.2
+OpenRAM Memory Generator . . . . . . . . . . . . . . . . . . . .
+23
+2.8.3
+Using SRAMs in RTL Models . . . . . . . . . . . . . . . . . . . .
+26
+2.8.4
+Tasks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+28
+2.9
+Open-ended Project I . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+28
+2.10 Open-ended Project II . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+28
+3
+Deliverables
+29
+4
+Honor Code and AI Usage Policy
+29
+5
+Timeline
+30
+6
+Grading Policy
+30
+7
+Recommendations
+31
+A General Report Guidelines
+32
+ECE4810J SoC Design | Fall 2026
+2
+B General Presentation Guidelines
+32
+C Peer Evaluation Form
+34
+ECE4810J SoC Design | Fall 2026
+3
+1
+Project Description
+In this course, we have learned various SoC design methodologies (FPGA & ASIC) to-
+gether with different flavors of design languages (Verilog, HLS, Python, etc.). We also
+covered different components of an SoC (processor, interconnect, interface, etc.) and
+design tradeoffs. In this final project, you will have opportunities to try out one or more
+of these design approaches/languages and experience an actual design process from con-
+cept to implementation. This is a team-based project: you will work in a group
+of 3 or 4 members of your choice (the class of 29 students will be divided
+into exactly 8 teams: five 4-member teams and three 3-member teams on a
+first-come, first-served basis). Your team can be the same as or different from
+your lab group, and project expectations will be calibrated to team size (4-
+member teams are expected to incorporate an additional extension or deeper
+exploration compared to 3-member teams).
+The goal of this project is to offer you practical experiences of designing a relatively
+large-scale chip and explore the design tradeoffs by employing the design flows (listed
+below) learned in the labs. Based on your interests, each team may freely select any
+topic from the pool in Section 2 (multiple teams are allowed to work on the same topic
+independently).
+Flow Options:
+• FPGA flow with Verilog/SystemVerilog/SystemC + board evaluation on Arty Z7
+by Vitis or Pynq1
+• FPGA flow with Vitis HLS + board evaluation on Arty Z7 by Vitis or Pynq2
+• FPGA flow with MATLAB HDL Coder + Simulink + board evaluation on Arty Z7
+by Vitis or Pynq3
+• PYNQ flow with Python + board evaluation on Arty Z7
+• ASIC flow with OpenROAD tool suite (SkyWater 130nm or ASAP 7nm)
+• ASIC flow with classroom standard-cell / OpenRAM environment (FreePDK 45nm
+/ Nangate 45nm)4
+• Hardware modeling and generation with high-level languages such as PyMTL3
+To ensure fairness between 3-person and 4-person teams, Table 1 summarizes the baseline
+expectations for 3-person teams and the additional scope required for 4-person teams
+across all topics.
+1For board evaluation by Pynq, see Lab 3.
+2For Vitis HLS, you must apply optimization directives/pragmas to improve your HLS design and
+quantitatively demonstrate how your design is optimized.
+3If applicable, you can also use Xilinx System Generator (SysGen).
+4For the full ASIC flow using FreePDK 45nm, see Lab 6 Sections 3 & 4.
+ECE4810J SoC Design | Fall 2026
+4
+Topic
+3-Person Team Core Scope
+4-Person Team Additional Scope
+2.1
+FPGA
+vs.
+ASIC
+Implement APU or usb2p0 across both
+FPGA and ASIC flows + top-5 path
+analysis.
+Implement
+both
+APU
+and
+usb2p0
+across both flows, or compare two ASIC
+PDKs (e.g., 130nm vs. 7nm).
+2.2 Chiplet Par-
+tition
+Greedy
++
+Graph
+partitioning
+(PyMETIS) on the 10-node SoC (2
+chiplets).
+Complete at least two extensions: 2-
+vs.
+4-chiplet comparison + link la-
+tency/power overhead modeling.
+2.3
+Matrix
+Mult.
+Implement
+1
+hardware
+accelerator
+(HLS or RTL) + benchmark against
+ARM C baseline.
+Implement and compare two distinct
+architectures (e.g., Register-based vs.
+Systolic/Tiled BRAM) across matrix
+sizes.
+2.4
+Wishbone
+Bus
+1-Master, N-Slave mux-based intercon-
+nect + two-step address decoder in
+RTL/FPGA.
+Extend to Multi-Master
+arbitra-
+tion (e.g., round-robin/priority) or in-
+tegrate an AXI-to-Wishbone bridge on
+board.
+2.5 CORDIC &
+Phase
+All 8 baseline tasks (CORDIC + LUT
+DSE + Complex FIR + on-board phase
+plot).
+Conduct unrolled vs.
+iterative archi-
+tecture DSE and optimize AXI-Stream
+DMA burst throughput.
+2.6 MLP Accel-
+erator
+HARD_HLS implementation on the 7-
+feature dataset + fixed-point Pareto
+DSE.
+Implement both HARD_HLS and SOFT
+(ARM Cortex-A9) or HARD_HDL for
+end-to-end speedup comparison.
+2.7 NN Quanti-
+zation
+Uniform quantization across ≥3 preci-
+sion levels on FPGA or ASIC flow.
+Implement
+layer-wise
+Mixed-
+Precision Quantization in hardware
+and plot the accuracy–PPA Pareto
+frontier.
+2.8 SRAM Gen-
+erator
+All 10 OpenRAM + SramMinion wrap-
+per tasks across the 3 macro sizes.
+Integrate an SRAM macro with a com-
+pute block in the ASIC P&R flow and
+analyze routing congestion/timing.
+2.9 / 2.10 Open-
+Ended
+Complete
+baseline
+implementation,
+verification, and PPA evaluation.
+Include comparative architectural ex-
+ploration or on-board end-to-end sys-
+tem demonstration.
+Table 1: Summary of Scope Scaling for 3-Person vs. 4-Person Teams.
+2
+Project Topic Pool (not in particular order)
+2.1
+Physical Implementation with FPGA and ASIC Flows
+In this project, you are given the following designs, and you need to implement them with
+FPGA and ASIC flows, respectively. For the ASIC flow, you can choose open-source tools,
+and you can also choose any PDK and cell library you like. You are responsible for writing
+all constraints (SDC, Tcl, etc.), and you are also required to explain how you choose the
+parameters for major physical design implementation steps.
+Design I: APU block from https://sjtu.feishu.cn/file/A1Zob5RfKogUDuxbrrpcUE
+oAnab?from=from_copylink
+Design II: usb2p0 block from https://sjtu.feishu.cn/file/Ff70bWaBRoyRogxgRRic
+NFWGnpe?from=from_copylink
+ECE4810J SoC Design | Fall 2026
+5
+During your implementation, please address the following aspects:
+• Please define a way to make a “fair” comparison among the ASIC and FPGA flows.
+The metrics to compare include but are not limited to power, performance, and
+area (PPA). The key is to dive into the reason why the two implementation flows
+give very different results.
+You need to explain it or prove your hypothesis by
+conducting experiments instead of using plain words.
+• In ASIC implementation, please describe your floorplanning strategy in terms of
+how you pick the aspect ratio, how you place pins, how you develop your power
+grid, and what the reasons are.
+• In both FPGA and ASIC flows, please decide the maximum frequency for the design
+and analyze the critical paths.
+• In both FPGA and ASIC flows, please pick the top-5 timing critical paths after
+place and route and analyze them by giving the reason why they are slower than
+other paths (e.g., they have too many levels of logic, or the cells are based on regular
+Vth instead of low Vth). Propose at least one solution to speed up the path.
+• Please explain any challenges you face in implementing these designs with either
+FPGA or ASIC flows.
+• Team Size Scope: 3-person teams may thoroughly implement and compare one
+of the two designs (APU or usb2p0) across both FPGA and ASIC flows; 4-person
+teams should either implement both designs or evaluate the chosen design across
+two distinct ASIC PDKs (e.g., SkyWater 130nm vs. ASAP 7nm).
+2.2
+Chiplet Partitioning for Scalable SoC Design
+As the semiconductor industry moves beyond monolithic SoC integration, chiplet-based
+architectures have emerged as a scalable and cost-effective alternative. In such systems,
+large SoCs are decomposed into multiple smaller dies (chiplets) that are integrated on
+a package or interposer. This project focuses on designing and implementing a simpli-
+fied chiplet partitioning algorithm that divides an SoC into chiplets to minimize
+communication cost while balancing area among chiplets. Here are detailed steps.
+Step 1: SoC Modeling
+Represent an SoC as a weighted graph:
+• Nodes: IP modules (e.g., CPU, GPU, Cache, IO, AI Accelerator).
+• Edges: Communication cost (data rate, bus width, or frequency of interaction).
+• Assign each module with attributes:
+– area (mm2)
+– power (W)
+Use Python’s networkx to construct and visualize the SoC graph.
+ECE4810J SoC Design | Fall 2026
+6
+Step 2: Chiplet Partitioning Algorithm
+Implement one or more algorithms:
+(a) Greedy heuristic: Group modules with high interconnectivity into the same
+chiplet until area constraints are met.
+(b) Graph partitioning: Use community detection or k-way partitioning (e.g., PyMETIS).
+Objective function example:
+min w1 · (inter-chiplet traffic) + w2 · (area imbalance)
+Step 3: Evaluation and Visualization
+Evaluate each partition:
+• Compute total inter-chiplet communication:
+Inter-chiplet traffic =
+∑︂
+(i,j)∈Ecross
+wij
+• Assess area balance among chiplets.
+• Visualize partitions with color-coded nodes (each color = one chiplet).
+Example Dataset and Constraints
+Use the following synthetic SoC design as a starting point:
+Module
+Area (mm2)
+Power (W)
+CPU0
+80
+12
+CPU1
+75
+11
+GPU
+120
+25
+CACHE0
+40
+5
+CACHE1
+40
+5
+DSP
+60
+10
+IO
+30
+3
+MEM
+90
+15
+AI_ACCEL
+100
+20
+BUS
+50
+8
+Example communication weights (edges between modules):
+ECE4810J SoC Design | Fall 2026
+7
+Connection
+Weight
+Description
+CPU0–CACHE0
+8
+High CPU–cache traffic
+CPU1–CACHE1
+8
+High CPU–cache traffic
+GPU–MEM
+9
+High GPU–memory bandwidth
+DSP–AI_ACCEL
+6
+Signal processing interface
+CPU0–BUS
+5
+System bus connection
+CPU1–BUS
+5
+System bus connection
+GPU–BUS
+7
+Bus interface
+AI_ACCEL–MEM
+8
+Shared memory access
+CACHE0–CACHE1
+3
+Cache synchronization
+IO–BUS
+4
+I/O traffic
+Partitioning constraints:
+• Partition the SoC into 2 chiplets.
+• Each chiplet should not exceed a total area of 350 mm2 (note: total SoC area is
+685 mm2; investigate how tight area bounds such as 350 mm2 vs. 400 mm2 affect
+cut cost).
+Tools and Environment
+• Programming Language: Python 3.x
+• Libraries: networkx, matplotlib, (optional) PyMETIS
+• Output: Graph visualization, partition results, and performance metrics
+Extensions (Required for 4-Person Teams; Bonus for 3-Person Teams)
+• Model latency and power overhead of inter-chiplet links (e.g., UCIe/BoW energy-
+per-bit).
+• Compare 2-chiplet vs. 4-chiplet configurations and analyze thermal/power density
+balance.
+• Integrate simple floorplanning constraints (e.g., module adjacency or I/O placement
+on package boundaries).
+Expected Output
+• A visual graph showing colored clusters representing chiplet groups.
+• Quantitative results comparing total communication cost before and after parti-
+tioning.
+• A short discussion of observed trade-offs and design insights.
+ECE4810J SoC Design | Fall 2026
+8
+2.3
+Matrix Multiplication Accelerator
+2.3.1
+Introduction
+Matrix multiplication is a computationally intensive kernel fundamental to computer
+graphics, scientific computing, and deep learning. Executing dense matrix multiplica-
+tion on general-purpose processors is often bottlenecked by loop branch overhead, cache
+misses, and sequential memory accesses. Offloading matrix multiplication to a dedicated
+hardware accelerator not only speeds up execution and frees up the host CPU, but also
+significantly improves energy efficiency by eliminating instruction fetch/decode overhead.
+In a register-based parallel architecture, each element of the output matrix can be com-
+puted independently because entry (i, j) of the product only depends on row i of matrix
+M1 and column j of matrix M2. Exploiting this massive parallelism requires local storage
+structures (such as partitioned register files or banked BRAMs) capable of reading mul-
+tiple operands and writing multiple partial sums simultaneously. An example of a 2 × 2
+register-based multiply-accumulate (MAC) datapath is illustrated in Figure 1.
+Figure 1: 2 × 2 Example of a Register-Based Matrix Multiplication Datapath.
+Your hardware accelerator will be benchmarked against a standard O(n3) software base-
+line written in C running on the ARM processor (Listing 1). Although the ARM Hard
+Processor System (HPS) operates at a significantly higher clock frequency than pro-
+grammable logic, software execution incurs substantial overhead from loop control, cache
+misses, and limited load/store bandwidth.
+Your goal is to design a deeply pipelined
+or parallelized hardware accelerator that outperforms the software baseline in execution
+latency and energy efficiency.
+ECE4810J SoC Design | Fall 2026
+9
+for (i = 0; i < MATRIX_SIZE; i++) {
+for (j = 0; j < MATRIX_SIZE; j++) {
+accum = 0;
+for (k = 0; k < MATRIX_SIZE; k++) {
+accum += (m1[k][j] * m2[i][k]);
+}
+res[i][j] = accum;
+}
+}
+Listing 1: Baseline C Code Implementation of Matrix Multiplication.
+2.3.2
+Tasks
+1. Software Baseline: Profile the O(n3) C implementation on the ARM processor (or
+cycle-accurate simulator) across different matrix dimensions (e.g., N = 4, 8, 16, 32).
+2. Accelerator Design: Design and verify a hardware matrix multiplication acceler-
+ator using Verilog/SystemVerilog, Vitis HLS, or PyMTL3. Explore loop unrolling,
+pipelining, array partitioning, or systolic array dataflows.
+3. System Integration & PPA Evaluation: Synthesize and implement your ac-
+celerator using the FPGA flow (Arty Z7) or ASIC flow. Report maximum clock
+frequency, resource utilization (LUTs, FFs, DSPs, BRAMs) or silicon area, power
+consumption, and total execution cycles.
+4. Team Size Scope: 3-person teams must implement and thoroughly evaluate one
+hardware accelerator architecture against the software baseline; 4-person teams
+must implement and compare two distinct hardware microarchitectures (e.g., fully
+unrolled register-based architecture vs. tiled BRAM / systolic array architecture)
+across multiple matrix sizes and data precisions (e.g., INT8 vs. INT16/FP32).
+References:
+• http://csg.csail.mit.edu/pubs/bluespec/HardwareAcceleration.pdf
+• http://www.diva-portal.org/smash/get/diva2:1265778/FULLTEXT01.pdf
+2.4
+Wishbone Bus Implementation
+2.4.1
+Introduction
+The WISHBONE System-on-Chip (SoC) Interconnection Architecture is an open-source,
+portable bus standard that defines a unified interface between IP cores. By standardiz-
+ing handshaking signals and bus cycles without mandating technology-specific electrical
+primitives, Wishbone facilitates modular IP reuse and rapid SoC integration.
+The Wishbone bus follows a MASTER/SLAVE communication model: MASTER
+modules initiate bus transactions by driving address and control signals, while SLAVE
+modules respond only when addressed by a MASTER.
+ECE4810J SoC Design | Fall 2026
+10
+2.4.2
+Architecture & Decoding Requirements
+Your task is to design, verify, and evaluate a Wishbone Interconnection (INTERCON) mod-
+ule that connects Master and Slave IP cores under the following architectural specifica-
+tions:
+• Shared Bus Topology via Multiplexers: Only one active driver may control
+the bus during any cycle. Because modern FPGAs lack internal tri-state buffers
+(High-Z), you must implement multiplexer-based switch logic rather than tri-state
+buses.
+• 1-to-N Multiplexing (1 Master, N Slaves): Support a single Master commu-
+nicating with N memory-mapped Slaves (N ≥3), ensuring non-overlapping slave
+address ranges.
+• Two-Step Partial Address Decoding: Each slave entry in the memory map is
+defined by a base address (BASEADDR) and an address space size (SIZE, representing
+the maximum OFFSET).
+1. Coarse Decoding (in INTERCON): Dedicated comparators (one per slave) mask
+out the OFFSET bits of the incoming address using SIZE and compare the
+upper bits against each slave’s BASEADDR to assert the corresponding slave
+select signal.
+2. Fine Decoding (inside the selected Slave): The selected slave receives the lower
+OFFSET bits and verifies whether the requested register offset is valid.
+Note that power-of-two SIZE masking simplifies hardware comparators at the cost of
+potential address-space fragmentation when a slave requires a non-power-of-two number
+of registers.
+2.4.3
+Tasks
+1. RTL Implementation: Implement the Wishbone Master interface, multiplexer-
+based INTERCON with two-step partial address decoding, and at least three Slave pe-
+ripherals (e.g., scratchpad SRAM/register file, ALU/timer peripheral, and GPIO/UART
+controller) in Verilog/SystemVerilog.
+2. Verification: Build a comprehensive testbench verifying single read/write cycles,
+block/burst transfers, wait-state (ACK/STALL) handshaking, and out-of-bounds ad-
+dress error handling.
+3. Implementation & Tradeoff Analysis: Push the design through the FPGA or
+ASIC flow. Analyze how the critical path, multiplexer fan-in/fan-out, and area scale
+as the number of slaves N increases (e.g., N = 2, 4, 8). Evaluate the address-space
+utilization vs. decoder hardware cost tradeoff.
+4. Team Size Scope: 3-person teams must complete the 1-Master, N-Slave archi-
+tecture and scaling analysis; 4-person teams must additionally implement Multi-
+Master support (M Masters, N Slaves) with a hardware bus arbiter (comparing
+ECE4810J SoC Design | Fall 2026
+11
+Round-Robin vs. Fixed-Priority arbitration) or implement a Wishbone-to-AXI-Lite
+bridge and demonstrate it on the Arty Z7 board.
+References:
+• https://arxiv.org/ftp/arxiv/papers/1205/1205.1860.pdf
+• https://github.com/boschmitt/wishbone
+• https://opencores.org/howto/wishbone
+2.5
+CORDIC and Phase Detector
+2.5.1
+Introduction
+In this project, you are firstly required to implement a Cartesian to Polar transform in
+two different ways: using CORDIC and as a lookup table (LUT). Then, you are required
+to design a simple phase detector. This is done by combining a complex FIR filter and a
+COordinate Rotation DIgital Computer (CORDIC). You build a complex FIR filter by
+hierarchically instantiating four “real” FIR filters similar to what you developed in Lab 3
+Section 6.
+The complex FIR filter is used to correlate to a known complex signal. We use Golay
+codes which have some great properties related to orthogonality and auto-correlation.
+This is not important to this project, but it is some really amazing math. We hope you
+look into it.
+In the end, you will combine all of these modules into a phase detector. This is a common
+block used in a digital communications receiver. The goal is to do simple synchronization
+and discover the phase of the signal. The output of the CORDIC (r, θ) gives you these
+results. It is a simple phase detector, but should provide you with a basic understanding
+of the problem, and you should come away with knowledge on how to develop two new
+important hardware blocks (CORDIC and a complex FIR filter).
+We provide a Simulink file that models a transmitter, channel, and receiver. You are
+building an equivalent receiver in HLS in this project. The Simulink file is provided for
+your information only. You do not have to edit or do anything with this file, though it
+could be useful for understanding the overall application better.
+2.5.2
+CORDIC IP
+In Lab 2, we have an IP core that can do all the RV32IM operations. However, how do
+we perform more complex calculations like trigonometric, logarithmic, exponential, and
+power functions? The answer is CORDIC.
+CORDIC is an efficient technique for calculating trigonometric, hyperbolic, and other
+mathematical functions. It is a digit-by-digit algorithm that produces one output digit
+per iteration. This allows us to tune the accuracy of the algorithm to the application
+requirements; additional iterations produce a more precise output result. Accuracy is
+another common design evaluation metric alongside performance and resource usage.
+CORDIC performs simple computations using only addition, subtraction, bit shifting,
+ECE4810J SoC Design | Fall 2026
+12
+and table lookups, which are efficient to implement in FPGAs and, more generally, in
+hardware. The CORDIC method was developed by Jack Volder in the 1950s as a digi-
+Figure 2: The CORDIC problem description.
+tal solution to replace an analog resolver for real-time navigation on a B-58 bomber. A
+resolver measures degrees of rotation. At that time, hardware implementations of multi-
+plication operations were prohibitively expensive, and CPUs had a very limited amount
+of state. Thus the algorithm needed to have low complexity and use simple operations.
+Over the years, it has been used in math co-processors, linear systems, radar signal pro-
+cessing, Fourier transforms, and many other digital signal processing algorithms. It is
+now commonly used in FPGA designs. Vitis HLS uses a CORDIC core for calculating
+trigonometric functions, and it is a common element of modern FPGA IP core libraries.
+A simple two-dimensional rotation matrix is given by:
+R(θ) =
+(︃cos (θ)
+−sin (θ)
+sin (θ)
+cos (θ)
+)︃
+(1)
+This rotation can be used to rotate a complex vector exp (jϕ) and turn it into another
+one, exp (j(ϕ + θ)) if the real value is the first value in the given vector, and the would-be
+imaginary value the second (i.e., strip off the j). Further, if the original vector is simply
+the real number one, 1 + j0, then we will have just created sin θ and cos θ in this process.
+The CORDIC approach is to replace the cosine portion of this rotation matrix with a 1
+and the sine portion with a 2−k:
+T(2−k) =
+(︃1
+−2−k
+2−k
+1
+)︃
+(2)
+You can think of this as a series of complex rotation vectors indexed by k, such as those
+shown in the figure below. Notice from the figure that these vectors are not on the unit
+circle, but rather just outside the unit circle, and they get closer and closer to the unit
+circle the higher k becomes. In other words, T is approximately a rotation matrix.
+ECE4810J SoC Design | Fall 2026
+13
+Figure 3: CORDIC Rotation Vectors.
+T is also something that is easy to calculate within an FPGA. It requires only adds,
+subtracts, and shifts:
+xk+1 =
+xk
+−
+(yk ≫k)
+yk+1 =
+(xk ≫k)
++
+yk
+(3)
+This can all be done with simple integer math—no multiplications or divisions are re-
+quired. Of course, this transform is not a true rotation matrix. Instead, it is a scaled
+rotation matrix.
+The CORDIC can directly compute the following functions:
+sin z
+cos z
+arctan z
+sinh z
+cosh z
+tanh−1 z
+y
+x
+xz
+arctan y
+x
+√︁
+x2 + y2
+√︁
+x2 −y2
+ez = sinh z + cosh z
+(4)
+and indirectly derive the following functions:
+tan z = sin z
+cos z
+arccos w = arctan
+√
+1−w2
+w
+tanh z = sinh z
+cosh z
+arcsin w = arctan
+w
+√
+1−w2
+ln w = 2 tanh−1 w−1
+w+1
+logb w = ln w
+ln b
+wt = et ln w
+cosh−1 w = ln (w +
+√
+w2 −1)
+arctan y
+x
+sinh−1 w = ln (w +
+√
+w2 + 1)
+√︁
+x2 −y2
+√w =
+√︂
+(w + 1
+4)2 −(w −1
+4)2
+(5)
+You are required to test these operations on your testbenches.
+The iterative bit-parallel implementation of CORDIC is: You should consider the unrolled
+bit-parallel implementation of CORDIC: and perform further optimizations [3].
+ECE4810J SoC Design | Fall 2026
+14
+2.5.3
+ZYNQ Demo
+When streaming the output structs, the last bit should be set to 1 for the last struct to
+be streamed, indicating end of stream. You may need to explicitly set the other last bits
+to 0, otherwise your stream may terminate early and without warning since there may
+be garbage data at the memory addresses of the struct you create that are streamed out.
+You do not need to do this for inputs, as the tool takes care of it for you. Sometimes,
+the output streaming’s last bit is also handled by the tool, but sometimes it may not be,
+which will cause the DMA to hang (corresponding to a forever-running Jupyter cell) and
+it is better to hard code it.
+Another point worth discussing here is why we use pointers for inputs and outputs, and
+why we have to post-increment the pointer manually when we stream inputs and outputs,
+but why it is a bad idea to use pointers in your code. You cannot use pointers in HLS;
+pointers are dynamic memory and Vitis HLS will not be able to synthesize it since it
+is not a deterministic thing (the datapath could change depending on inputs). Arrays,
+on the other hand, are fixed memory locations and therefore they can be synthesized to
+vectors in RTL. You can use pointers only as ports and even then you have to specify
+axis (AXI-Stream), otherwise that will lead to synthesis issues as well.
+In Vivado, the HP ports are High Performance ports which can be accessed by several
+interfaces. It is something like a dynamic channel (also known as memory) which can
+access the entire channel at one go. Therefore it is not necessary to enable more than one
+HP port. This link says to use two HP ports if you value performance. If you use multiple
+HP ports, in the memory map you can see this will give you more space to access (like
+512M instead of 256M). So it is always safer to use separate ports although not required.
+You should have both DMAs be write-enabled (the lab had only one output, but here you
+have two outputs, so we’ll need both). If you choose to use more than one HP port, HP0
+and HP1 should have different masters. So HP0 will have the first DMA as its master,
+and HP1 will have the second DMA. Two DMAs can point to a single HP port, but two
+HP ports cannot have the same DMA as master.
+You also should see these outputs:
+ECE4810J SoC Design | Fall 2026
+15
+Thetas at the R peaks are:
+0.015529
+0.047509
+0.079485
+0.111526
+0.143491
+...
+These are the rotated phases that have been detected by your design.
+2.5.4
+Tasks
+In this project, you will build a phase detector to process the given complex signal (I
+and Q or real and imaginary parts) demonstrated in the figure below. The final goal is to
+implement this phase detector. To achieve this goal, you will need to finish the following
+tasks:
+1. Design and verify a functionally complete CORDIC IP core using HLS: cordic_baseline.
+You are provided a sample testbench that you can use, though the testbench does
+not cover all cases. You are required to create a more extensive testbench to ensure
+that your code is correct.
+ECE4810J SoC Design | Fall 2026
+16
+2. Create an efficient CORDIC that only uses simple operations, i.e., add and shift.
+You should not be using divide, multiply, etc. in your CORDIC core. First design
+a baseline using float variables. Once you have a functionally correct CORDIC,
+start experimenting with arbitrary precision fixed-point data types. This should
+result in your multiplications being synthesized into shifts and adds (you should
+verify that this is indeed happening).
+3. A major design tradeoff for the CORDIC revolves around the precision or accuracy
+of the results. For example, changing the number of rotations affects the accuracy,
+performance, and resource usage. Another important tradeoff is the data type of
+the variables. Using large, complex data types (like floating point) is typically most
+accurate, but not good with respect to performance and resource usage. Fixed-
+point types provide better performance and resource usage, but may reduce the
+accuracy of the results. Perform design-space exploration to create a wide range
+of implementations using various data types for different variables, modifying the
+number of rotations, and performing other optimizations to find the Pareto-optimal
+designs.
+4. Explore the architectural tradeoffs of a lookup table (LUT) architecture. We have
+provided a fully functional base implementation of this. You should read and un-
+derstand this code. You should analyze the design-space of this lookup table IP
+core by changing the parameters of the lookup tables, e.g., by varying the data
+type of the input data and the output data types. This should allow you to find
+architectures with different resource usage, performance, and accuracy results.
+5. Implement the complex matched filter and verify it with the given testbench. This
+matched filter consists of four FIR filter modules which are similar to the ones in
+your Lab 3 Section 6.
+ECE4810J SoC Design | Fall 2026
+17
+6. Connect the complex matched filter and CORDIC modules to implement the re-
+ceiver. Verify this overall design with the given testbench.
+7. Modify this implementation code to gain better utilization or throughput (4-person
+teams are expected to systematically compare iterative vs. unrolled pipelined ar-
+chitectures and tune DMA burst transfers).
+8. Implement the receiver design on the board. Plot the output data generated on
+board using host.ipynb or locally if using Vitis.
+2.6
+MLP Neural Network
+2.6.1
+Introduction
+The goal of this project is to create a hardware accelerator for a multilayer perceptron
+neural network. A multilayer perceptron (MLP) is a class of feedforward artificial neural
+networks. An MLP consists of at least three layers of nodes: an input layer, a hidden
+layer, and an output layer. Except for the input nodes, each node is a neuron that usually
+uses a nonlinear activation function. MLP utilizes a supervised learning technique called
+backpropagation for training. MLP can also be trained using other techniques such as
+Genetic Algorithms, Particle Swarm Optimization, etc.
+We will be implementing the hardware accelerator for inference, not for training. Training
+the neural network (which involves optimizing the weights of the connections in the
+network to minimize prediction error) can be done separately on a PC / Laptop, and the
+weights can be stored in a file. For the sample data given on this page, the training is
+already done, and the weights are provided. Implementing the architecture mentioned
+below and using these weights is good enough to meet the basic requirements. Even if
+you are using a different neural network architecture or dataset, the training can still be
+done offline.
+ECE4810J SoC Design | Fall 2026
+18
+To implement prediction (predicting the label of new input data), there are three different
+ways:
+1. SOFT: A pure software implementation on the ARM Cortex-A9.
+2. HARD_HDL: An AXIS co-processor implementing the neural network in hardware,
+written in HDL. This should be able to receive the weights and the data from the
+software running on ARM Cortex-A9 and return the predicted labels.
+3. HARD_HLS: An AXI / AXI-Lite / AXIS co-processor implementing the neural net-
+work in hardware, which is at least partly created using the HLS tool. This should
+be able to receive the weights and the data from the software running on ARM
+Cortex-A9 and return the predicted labels.
+In this project, 3-person teams are required to implement HARD_HLS; 4-person teams
+are expected to implement HARD_HLS alongside either SOFT (to benchmark end-to-end
+hardware speedup on board) or HARD_HDL (to compare HLS vs. manual RTL quality of
+results).
+2.6.2
+Procedure
+You will send the data from the PC via the serial console (PuTTY, Vitis Serial Terminal,
+etc.). It is fine to hardcode the size of the data in your program; however, the data itself
+should be sent via the serial console.
+The C program running on the ARM Cortex-A9 processor should receive the dataset,
+get the prediction done through HARD_HLS, and send the predictions back to the console.
+This can be captured in a file, which can then be compared against the actual labels to
+compute the prediction accuracy (using, say, Python or Excel).
+The weights can be hard-coded in the C program or sent from the PC, but they should
+not be hard-coded in your coprocessor design, i.e., the coprocessor should be able to
+deal with different weights. This allows the same coprocessor (hardware) to deal with
+possibly different datasets and weights, provided the neural network architecture and data
+dimensionality does not change. At least, the data dimensionality should not exceed what
+you had designed for, i.e., 7. Lower-dimensional data can be easily dealt with by setting
+the weights corresponding to unused features to 0. A dataset that has more samples/data
+points can be dealt with by having an appropriate C program that can break it into chunks
+that the coprocessor can accept, which is 64 in our case.
+You can make your own choices regarding the neural network architecture, such as the
+number of hidden layers, the number of neurons in each hidden layer, etc., subject to
+some minimum requirements:
+• There should be at least one hidden layer.
+• There should be at least two neurons in the hidden layer(s) using a non-linear
+activation function that is not piecewise linear (e.g., not ReLU or variants).
+• There are no restrictions regarding the activation functions used elsewhere, i.e., the
+third neuron onwards in the hidden layer or in additional hidden layers.
+ECE4810J SoC Design | Fall 2026
+19
+The sample data section below has data and pre-trained weights for the neural net-
+work architecture described in that section, which is enough to meet the basic require-
+ments. You are free to explore other architectures and/or other data. The focus, though,
+is on exploring hardware architectures rather than exploring different neural network
+architectures—the module is on hardware design, and machine learning just happens to
+be the application we chose to accelerate.
+Having said that, exploring some hardware-related aspects (such as dealing with over-
+flows, negatives, precision issues, etc.) wouldn’t be possible with the pre-trained network
+above—you will have to do your own training for that.
+It is not just about getting things functionally/algorithmically correct. It is about having
+a systematic design and being able to appreciate the various tradeoffs.
+There is no
+fixed requirement regarding the accuracy, resource usage, or performance—all these are
+interdependent. Your design should be Pareto-optimal, i.e., it should be such that one
+figure of merit cannot be improved without compromising on another.
+2.6.3
+Sample Data
+You can use any dataset you like. A synthetic dataset (a distorted version of the original
+wine dataset), as well as the weights for the neural network, are provided in the starter
+pack on Canvas.
+The input layer has seven nodes, corresponding to 7 features. The matrix contained in
+X.csv is a 64 × 7 matrix, corresponding to 64 data points, each with seven features.
+There is one hidden layer having two neurons, with the neurons having 1 (decimal)
+as bias input (you can consider this as 255 or 256 as you wish in the 0.8 unsigned
+fixed-point format we use).
+In other words, we compute
+∑︁7
+i=0 wi×xi
+256
+where w0 is the
+bias and x0 is considered 255 or 256. Why is 256 ok when it doesn’t fit into 8 bits?
+Because 256 (representing 1.0) can be implicitly used by doing « 8 (which can be done by
+appropriate bit wiring) instead of multiplication. Alternatively, you can simply compute
+w0+
+∑︁7
+i=1 wi×xi
+256
+. Please keep in mind the representation format, and things will be clearer.
+The neurons in the hidden layer have a sigmoid activation function, as given below. The
+exact formula used is y = 256 ·
+1
+1+e
+−( 6x
+256 −3), where x is an integer in the interval [0, 255],
+i.e., x is in the 0.8 format. This uses only the middle part of the curve, so the amount
+of non-linearity is not very high. The sigmoid function can be computed using a lookup
+table given in sigmoid.csv. The input to the function is used as an index to look up
+the output of the function. It is also fine to compute it directly using the formula if you
+wish.
+The file w_hid.csv contains the weights for the hidden layer. This is an 8 × 2 matrix,
+with the first row containing the weight for the bias term and the rest of the seven
+rows containing weights for each of the features. The two columns represent the weights
+corresponding to the two neurons in the hidden layer.
+The output layer has a bias input too, and a linear activation function, i.e., the output
+is simply the weighted sum of inputs to the neurons (and bias). The 3 × 1 weight matrix
+ECE4810J SoC Design | Fall 2026
+20
+is given in w_out.csv, where the first element is the weight of the bias term, and the
+remaining two are weights for the outputs from the hidden layer.
+The labels for verification can be found in labels.csv.
+Note: In unsigned 0.8 fixed-point format, there is an implicit scale factor of 256. So
+whenever you have a multiplication of two 0.8 format numbers, you need to scale down
+by 256.
+Whenever you have a division, you should scale up by 256.
+Addition and
+subtraction don’t change the scale. When you are doing multiply and accumulate, you
+can do the scaling down by 256 after accumulation, which will preserve precision better
+than scaling down after every single multiplication.
+You can refer to [2].
+2.7
+Neural Network Quantization
+2.7.1
+Introduction
+A neural network is essentially a chain of interconnected neurons organized into multiple
+layers. Every neuron within this structure has an associated weight, bias, and activation
+function, collectively referred to as the “parameters” of the neural network. The main
+challenge faced in the field of tinyML is the task of compacting a large neural network,
+which could sometimes be hundreds of megabytes in size, to fit and function on a resource-
+limited microcontroller or embedded FPGA/ASIC while preserving optimal power usage.
+One of the effective techniques to overcome this challenge is known as quantization.
+Quantization revolves around the minimization of the precision of weights, biases, and
+activations, resulting in less memory consumption. In simpler terms, it is the process of
+converting a neural network, which usually uses 32-bit floats to represent its parameters,
+into a format that uses a smaller representation, like 8-bit integers.
+For instance, a transition from 32-bit to 8-bit can decrease the model’s size by a factor
+ECE4810J SoC Design | Fall 2026
+21
+of 4, which implies a significant advantage of quantization as it considerably reduces
+memory usage.
+Quantization, while beneficial in reducing memory usage, latency, and power consump-
+tion, does have a known trade-off—a potential for loss of accuracy. This is due to the
+decreased precision in representing data. However, the impact on accuracy depends on
+several factors including the extent of precision loss, the structure of the neural network,
+and the scheme employed for network training and quantization.
+In a standard quantization process, the data type is uniformly lowered throughout the
+network to decrease memory use and computation time. For instance, this might in-
+volve reducing all 32-bit floating-point numbers to 8-bit integers. However, this might
+significantly affect the model’s accuracy.
+Mixed-precision quantization, on the other hand, allows for strategic allocation of preci-
+sion. Critical layers of the network that need high precision to maintain accuracy might
+stay at 16-bit or 32-bit, while less critical parts might be reduced to 8-bit or 4-bit precision.
+This way, mixed-precision quantization can reduce computational resource requirements,
+speed up processing, and lower power consumption, while minimizing the impact on the
+model’s accuracy.
+2.7.2
+Tasks
+This project aims to investigate the advantages of uniform quantization and mixed-
+precision quantization techniques for a selected neural network model. The benefits will
+be assessed by implementing the quantization schemes on FPGAs or using the ASIC flow.
+The quantization scheme will involve a minimum of three precision levels. A comprehen-
+sive tradeoff analysis will be conducted and presented as part of the project deliverables.
+You can implement a neural network in RTL/HLS or pick an existing model as the
+baseline for this project. Some existing models are listed here:
+• https://github.com/alan4186/Hardware-CNN
+• https://github.com/xddcore/OpenNNA
+• https://github.com/changwoolee/lenet5_hls
+Team Size Scope: 3-person teams must evaluate uniform quantization across at least
+3 precision levels in hardware; 4-person teams must additionally implement and evaluate
+a layer-wise mixed-precision quantization hardware design and plot the accuracy vs.
+hardware PPA Pareto frontier. Extra bonus will be applied if novel quantization tech-
+niques are proposed or novel metrics for evaluating the compressed models are developed.
+2.7.3
+References
+• A comprehensive paper list of Model Quantization for efficient deep learning: http
+s://github.com/Zhen-Dong/Awesome-Quantization-Papers#convolutional-n
+eural-networks
+• https://digitalscholarship.unlv.edu/cgi/viewcontent.cgi?article=4849
+&context=thesesdissertations
+ECE4810J SoC Design | Fall 2026
+22
+2.8
+SRAM Generator
+2.8.1
+Introduction
+Small memories can be easily synthesized using flip-flops or latch standard cells, but
+synthesizing large memories can significantly impact the area, energy, and timing of the
+overall design. ASIC designers often use SRAM generators to “generate” arrays of memory
+bitcells and the corresponding peripheral circuitry (e.g., address decoders, bitline drivers,
+sense amps), which are combined into what is called an “SRAM macro”. These SRAM
+generators are parameterized to enable generating a wide range of SRAM macros with
+different numbers of rows, columns, and column muxes, as well as optional support for
+partial writes, built-in self-test, and error correction. Similar to a standard-cell library,
+an SRAM generator must generate not just layout, but also all of the necessary views
+to capture logical functionality, timing, geometry, and power usage. These views can
+then be used by the ASIC tools to produce a complete design that includes a mix of
+both standard cells and SRAM macros. We will first see how to use the open-source
+OpenRAM memory generator to generate various views of an SRAM macro. Then we
+will see how to use SRAMs in our RTL designs. Finally, we will put these two pieces
+together to combine synthesizable RTL with SRAM macros and push the composition
+through the ASIC toolflow.
+The following diagram illustrates how the memory generator integrates with the four
+primary tools covered in the previous labs.
+We run the memory generator to gener-
+ate various views, which are then combined with the standard cell views to create the
+complete library used in the ASIC flow.
+2.8.2
+OpenRAM Memory Generator
+Just as with standard-cell libraries, acquiring real SRAM generators is a complex and
+potentially expensive process. It requires gaining access to a specific fabrication technol-
+ogy, negotiating with a company that makes the SRAM generator, and usually signing
+multiple non-disclosure agreements. The OpenRAM memory generator is based on the
+same “fake” 45nm technology that we are using for the Nangate standard-cell library.
+The “fake” technology is representative enough to provide reasonable area, energy, and
+timing estimates for our purposes. In this section, we will take a look at how to use the
+OpenRAM memory generator to generate various views of an SRAM macro.
+You can see an example configuration file for the OpenRAM memory generator from
+SRAM_32x128_1rw.py.
+In this example, we are generating a single-ported SRAM that has 128 rows and 32 bits
+per row for a total capacity of 4096 bits or 512B. This size is probably near the cross-over
+point where you might transition from using synthesized memories to SRAM macros.
+OpenRAM will take this configuration file as input and generate many different views of
+the SRAM macro, including schematics (.sp), layout (.gds), a Verilog behavioral model
+(.v), abstract logical, timing, power view (.lib), and a physical view (.lef). These
+views can then be used by the ASIC tools.
+You can find more information about the OpenRAM memory generator in this research
+ECE4810J SoC Design | Fall 2026
+23
+paper: [1].
+The following excerpt from the paper illustrates the microarchitecture used in the single-
+port SRAM macro in the original OpenRAM implementation. The functionality of the
+pins is as follows:
+• clk: clock
+• WEb: write enable (active low)
+• OEb: output enable (active low)
+• CSb: whole SRAM enable (active low)
+• ADDR: address
+• DATA: read/write data
+Notice that there is a single address and a single read/write data bus. This SRAM macro
+ECE4810J SoC Design | Fall 2026
+24
+has a single read/write port and only supports executing a single transaction at a time.
+The following excerpt from the paper shows the timing diagram for a read-and-write
+transaction. In order to execute any kind of transaction in the SRAM, we need to set the
+CSb pin low (note that CSb is active low). Let’s start by focusing on the read transaction
+shown on the left. For the read transaction on the left, the WEb pin is set high (note that
+WEb is active low). The ADDR pins are used to set the row address. Note that this is a
+row address, not a byte address. From the block diagram, we can see that the address
+first goes into the “Address MS-Flop”. This is an array of flip-flops that store the address
+on the rising edge of the clock. After the rising edge, the address is decoded to drive the
+ECE4810J SoC Design | Fall 2026
+25
+word lines and enable the desired row. The read data is driven from the bit cell array
+through the column muxing and into the sense amp array. The OEb pin was used to
+determine whether the read data should be driven onto the data bus. This can enable
+multiple SRAM macros to be arranged on a distributed bus with only one SRAM driving
+that bus on any given cycle. The OEb pin has since been removed in OpenRAM, and its
+functionality was tied to the CSb pin. Assuming CSb is low, then the read data is driven
+out the DATA pins. Since we set the address before the edge and the data is valid after
+the edge, this is a synchronous read SRAM. Compare this to a register file which often
+provides a combinational read where the address is set, and the data is valid sometime
+later during the same cycle. Most SRAM generators produce synchronous read SRAM
+macros. For the write transaction on the right, the WEb pin is set low, and the DATA pins
+are driven with the write data.
+2.8.3
+Using SRAMs in RTL Models
+There is both a PyMTL and Verilog version. Both are parameterized by the number of
+words and the bits per word, and both have the same pin-level interface:
+• port0_val: port enable
+• port0_type: transaction type (0 = read, 1 = write)
+• port0_idx: which row to read/write
+• port0_wdata: write data
+• port0_wben: write byte enable
+• port0_rdata: read data
+SRAMs use a latency-sensitive interface, meaning a user must carefully manage the
+timing for correct operation (i.e., set the read address and then exactly one cycle later
+use the read data). In addition, the SRAM cannot be “stalled”. To illustrate how to use
+SRAM macros, we will create a latency-insensitive minion wrapper around an SRAM,
+which enables writing and reading the SRAM using our standard memory messages. The
+following figure illustrates our approach to implementing this wrapper: Here is a pipeline
+ECE4810J SoC Design | Fall 2026
+26
+diagram that illustrates how this works:
+cycle : 0
+1
+2
+3
+4
+5
+6
+7
+8
+msg a : M0 Mx
+msg b :
+M0 Mx
+msg c :
+M0 M1 M2 M2 M2
+# M2 stalls on cycles 3-5
+msg d :
+M0 M1 M1 M1 M2
+# but wait, we cannot stall in M1!
+msg e :
+M0 M0 M0 M0 Mx
+cycle M0 M1 [q] M2
+0: a
+1: b
+a
+a
+# a flows through bypass queue
+2: c
+b
+b
+# b flows through bypass queue
+3: d
+c
+# M2 is stalled, c will need to go into bypq
+4: e
+d
+c
+# q is full at beginning of cycle, enq_rdy = 0
+5: e
+?
+c
+# what happens to d? cannot stall in M1!
+Here we are using Mx to indicate when a transaction goes through M1 and M2 in the same
+cycle because it flows straight through the bypass queue. So on cycle 3, the response
+interface is stalled, and as a consequence, message c must be enqueued into the memory
+response queue. On cycle 4, the response queue is full (recv_rdy = 0) so memreq_rdy
+= 0, and message e will stall in M0 (i.e., will stall waiting to be accepted by the SRAM
+wrapper). The critical question is, what happens to message d? It cannot stall in M1
+because we cannot stall the SRAM. So basically, we just drop it. Increasing the amount
+of buffering in the bypass queue will not solve the problem. The key issue is that by the
+time we realize the bypass queue is full, we can potentially already have a transaction
+executing in the SRAM, and this transaction cannot be stalled.
+This is a classic situation where we need more skid buffering. A correct solution will have
+two or more elements of buffering in the memory response queue and stall M0 if there
+are fewer than two free elements in the queue. Thus, in the worst case, if M2 stalls, we
+have room for two messages in the response queue: the message currently in M1 and the
+message currently in M0. Here is the updated design:
+ECE4810J SoC Design | Fall 2026
+27
+2.8.4
+Tasks
+1. Experiment with the configuration file to generate other SRAM macros and report
+your discovery on generated behavioral Verilog, transistor-level netlist, actual layout
+from a macroscopic and microscopic perspective, and SRAM macro library.
+2. Create SRAM_128x256_1rw-cfg.py, SRAM_128x256_1rw.py, and SRAM_128x256_1rw.v
+with words_per_row = 4.
+3. Create a new SRAM configuration file SRAM_32x128_1rw-cfg.py.
+4. Create an SRAM configuration RTL model SRAM_32x128_1rw.py and SRAM_32x128_1rw.v.
+5. Use the new SRAM configuration RTL model in the top-level SRAM model and
+complete SramPRTL.py and SramVRTL.v.
+6. Complete SramMinionPRTL.py and SramMinionVRTL.v TODO and PROJECT TASKS
+sections.
+7. Test the new SRAM configuration by pytest, and complete SramRTL_test.py.
+8. Choose Verilog or PyMTL3 to generate the SRAM macro.
+9. Run the full ASIC flow on the SRAM to produce an optimized valid design. You
+can optionally use mflowgen to accelerate your ASIC flow.
+10. Compare 32 × 256 SRAM, 128 × 256 SRAM, and 32 × 128 SRAM (4-person teams
+should additionally integrate an SRAM macro with a simple compute/accumulator
+block in the ASIC place-and-route flow and analyze macro placement, halo keepouts,
+and routing congestion).
+2.9
+Open-ended Project I
+Propose a project that falls in the scope of this course (design, EDA algorithm, flow
+development, new compute paradigms, etc.) and evaluate it using any flows that are
+available to you. You are free to combine it with ongoing research from your own studies
+or with another course (provided you clearly state what new work is specifically completed
+for ECE4810J).
+2.10
+Open-ended Project II
+For those who are interested in hardware accelerators for machine learning, implement a
+certain type of transformer or neural network (such as a convolutional neural network,
+a support vector machine, or other machine learning algorithms like k-means or LSTM)
+using HLS, HDL, or MATLAB HDL Coder/Simulink, optimize the design via parallelism,
+package an IP core, perform synthesis and implementation, and analyze and evaluate it
+using Vitis or Pynq on the FPGA board. The general requirements and 3- vs. 4-person
+scaling expectations are the same as other topics. You can learn from Xilinx Research
+Labs’ FINN experimental framework for deep (quantized) neural network inference on
+FPGAs [4].
+ECE4810J SoC Design | Fall 2026
+28
+3
+Deliverables
+• Group Deliverables:
+– Project Report: A well-presented technical report with a clear problem def-
+inition, implementation details, architectural novelty, evaluation methodology,
+detailed simulation/implementation results, and future work. There is no rigid
+page limit, but the IEEE conference proceedings format is highly preferred.
+– Code & Scripts Archive: Pack your implementation code, testbenches, con-
+straints, and scripts into a single .zip archive. Please include all Tcl/Python
+scripts used to run the synthesis, P&R, or simulation flows so your results are
+reproducible.
+– Project Demo & Presentation: A 100-minute final presentation session
+will be held for all 8 groups during the final lecture. Each group is allocated
+a strict 12-minute slot: 9-10 minutes for presentation & demo + 2
+minutes for Q&A + 0-1 minute for transition. Every team member
+must speak during the presentation, and all students must attend the entire
+session.
+• Individual Deliverables:
+– Complete the Peer Evaluation Form appended in Appendix C and submit.
+4
+Honor Code and AI Usage Policy
+If you reuse open-source IP or code written by others, you must provide proper citations
+and references and comply with any applicable licenses. Failure to do so constitutes a
+violation of the Honor Code.
+Regarding Generative AI tools (e.g., Claude, ChatGPT, Cursor, Copilot, DeepSeek,
+Qwen, Doubao, etc.):
+• Prohibited Usage: Directly using AI tools to generate synthesizable hardware
+descriptions (Verilog/SystemVerilog/VHDL), HLS C/C++ kernels, or core project
+algorithms is strictly prohibited.
+• Permitted Usage (with mandatory disclosure): You may use AI tools to
+assist with debugging toolflow/Tcl/synthesis error messages, understanding docu-
+mentation, generating Python data-plotting scripts, or polishing the grammar and
+LaTeX formatting of your report.
+• Mandatory Disclosure: In your final report, you must include an “Ac-
+knowledgment” section explicitly disclosing which AI tools were used
+and how they assisted your project (or stating “No AI tools were used”).
+Failure to disclose AI usage is a violation of the Global College Honor
+Code and will be reported to the Honor Council.
+ECE4810J SoC Design | Fall 2026
+29
+5
+Timeline
+This is a 4-week project assignment; the intent is to allow you to plan and execute
+a significant, open-ended design exploration and mapping.
+You will not achieve the
+implementation goal or the course learning goals by trying to do this in one week. Please
+watch out for the following major deadlines:
+• Team Formation — by 23:59 on November 10, 2026 (Tuesday): Assemble
+your team and sign up on Canvas. With 29 students enrolled, the class will be di-
+vided into exactly 8 teams: five 4-student teams and three 3-student teams
+on a first-come, first-served basis. Solo or 2-student groups are not permitted. You
+may keep your lab group or reorganize freely. If you are looking for teammates or
+only have 1–2 people by the deadline, please register in the “Matching Pool” on the
+sign-up sheet so the instructor/TA can merge you into one of the 3-student teams.
+• Topic Registration — by 23:59 on November 13, 2026 (Friday): Register
+your selected project topic by filling out this table. Teams do not need to work on
+unique topics—you are free to choose any topic from Section 2 that best matches
+your interests, though each team must conduct its implementation and evaluation
+independently. Project expectations will be scaled fairly according to whether your
+team has 3 or 4 members (see Table 1). To minimize disruption to project execution,
+topic changes after the deadline require instructor/TA approval.
+• Final Presentation — on December 9th, 2026 (Wednesday, 16:00–17:40):
+During the final 100-minute lecture, all 8 groups will deliver their final presentations.
+Each group is allocated 12 minutes in total: 9 minutes for the presentation
+(including any short video/live demo), 2 minutes for live Q&A, and 1
+minute for speaker transition. Everybody in your group must present; your
+individual grade will include your presentation delivery and your participation in
+live audience peer reviews. Good presentations focus on architecture choices, de-
+sign trade-offs, and quantitative experimental results rather than line-by-line code
+walkthroughs.
+• Final Submission — by 23:59 on December 16th, 2026 (Wednesday): Sub-
+mit your complete project report (per group), final slides (per group), code/scripts
+archive (per group), and peer evaluation form (individually) on Canvas.
+6
+Grading Policy
+• Communication & Documentation (40% total):
+– Final presentation, slides, Q&A, and live peer review participation: 25%
+– Final technical report & documentation (including 5% for the Nov 27th Mile-
+stone Check): 15%
+• Technical Execution & Evaluation (60% total):
+– Implementation of baseline features: 20%
+ECE4810J SoC Design | Fall 2026
+30
+– Functional correctness and verification/testing strategy: 15%
+– Performance / PPA optimization: 10%
+– Quantitative trade-off analysis and architectural insight: 15%
+• Bonus & Publication Opportunity:
+– Additional features / ambitious extensions: up to +15% bonus (note that
+4-member teams are evaluated against the 4-person scope in Table 1 before
+bonus points are awarded).
+– For outstanding implementations, the instructor/TA will mentor and support
+your team in turning your project into a paper submission to top IEEE/ACM
+conferences or journals.
+7
+Recommendations
+• Pick the topic based on your interests rather than perceived “easiness”. You will
+take full ownership of your topic once you make the selection.
+• Start as soon as possible, verify your toolflow in Week 1, and plan carefully.
+• All team members must contribute substantially; individual final grades will be
+weighted by the intra-team peer evaluation when significant contribution imbalances
+occur.
+• Ask questions on Piazza or during office hours immediately if you get stuck on
+toolflow issues.
+ECE4810J SoC Design | Fall 2026
+31
+A
+General Report Guidelines
+• Abstract: Summarize the main contribution(s) and list key quantitative findings.
+• Introduction: Describe the problem your work addresses, why it is important,
+and overview your solution.
+• Related Work: Overview the relationship of your work to prior work, with proper
+citations. It is completely fine if the course project is not 100% novel.
+• Methods / Architecture: Detail the proposed design or methods (this may span
+one or more sections). Include block diagrams, datapath figures, FSM diagrams, or
+pseudocode to explain your hardware/algorithm clearly.
+• Evaluation Methodology: Describe your experimental setup, tools, PDK/FPGA
+target, benchmarks, and why your comparison is fair and valid.
+• Experimental Results & Analysis: Provide and analyze quantitative results
+(PPA tables, Pareto frontier plots, critical path breakdowns, waveforms).
+• Conclusions & Future Work: Summarize main findings and limitations, as well
+as directions for future improvement.
+• Statement of Work & Acknowledgment: Explicitly describe the tasks and
+modules completed by each team member (3 or 4 members), and include the manda-
+tory AI Usage Disclosure.
+• References: List all references cited.
+B
+General Presentation Guidelines
+In your 9-minute presentation (+ 2-minute Q&A), you should motivate your audience
+(connect your problem to concepts learned in ECE4810J) and highlight your architectural
+trade-offs and experimental results. There are no strict limitations on the slide template,
+though a good rule of thumb is roughly one minute per slide (9–12 slides is ideal for a
+9-minute talk). The following links and tips may be helpful:
+• Top 5 Tips to a Successful Conference Presentation: https://mitendicotthouse
+.org/top-5-tips-to-a-successful-conference-presentation/
+• How to give a technical presentation (how to give a scientific talk): https://home
+s.cs.washington.edu/~mernst/advice/giving-talk.html
+A few tips for an effective 9-minute presentation:
+• Well-defined scope and clear problem statement
+• High visual-to-text ratio (use block diagrams, layout screenshots, and plots instead
+of walls of text)
+• Clearly highlight your design trade-offs and optimization insights
+• Think from your audience’s perspective (your peers and teaching team)
+ECE4810J SoC Design | Fall 2026
+32
+• Include proper citations on slides where applicable
+• Strict time management: Rehearse as a team to ensure smooth speaker handoffs
+and finish within 9 minutes (the TA will give a 1-minute warning at 8:00 and cut
+off at 9:30)
+• Speak with confidence and maintain eye contact
+ECE4810J SoC Design | Fall 2026
+33
+C
+Peer Evaluation Form
+Please evaluate yourself and each of your team members (3-person or 4-person team) hon-
+estly and submit this form individually on Canvas. The total percentage of contribution
+across all team members must sum to 100% (e.g., 33.3% × 3 for an equally contributing
+3-person team, or 25% × 4 for an equally contributing 4-person team).
+Team Member
+Specific
+Tasks
+&
+Modules
+Completed
+Contribution
+(%)
+Score
+(0–10)
+1. (Yourself)
+%
+2. Member 2
+%
+3. Member 3
+%
+4. Member 4
+(if 4-person team)
+%
+Total
+Must equal 100%:
+100%
+—
+ECE4810J SoC Design | Fall 2026
+34

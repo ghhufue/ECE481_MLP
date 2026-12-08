@@ -1,0 +1,19 @@
+{
+  "variant": "Q8",
+  "part": "xc7z020clg400-1",
+  "clock_ns": 10,
+  "config": {
+    "provenance": "INSTRUCTOR_FIXED_20261127",
+    "bits": 8,
+    "frac": 4,
+    "threshold": 128,
+    "equal_positive": true,
+    "profile": "FORMAL_V1",
+    "variant": "Q8"
+  },
+  "opt": 1,
+  "board_tested": false,
+  "hardware_exported": false,
+  "model_updated": "2026-11-27",
+  "hardware_reused": true
+}

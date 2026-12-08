@@ -1,0 +1,1 @@
+PASS host protocol parsing, order, board error and timeout (mock transport; no board inference)

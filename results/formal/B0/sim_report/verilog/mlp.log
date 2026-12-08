@@ -1,0 +1,131 @@
+INFO: [COSIM-47] Using XSIM for RTL simulation.
+INFO: [COSIM-14] Instrumenting C test bench ...
+   Build using "D:/Xilinx/Vitis_HLS/2022.1/tps/win64/msys64/mingw64/bin/g++"
+   Compiling test.cpp_pre.cpp.tb.cpp
+   Compiling mlp.cpp_pre.cpp.tb.cpp
+   Compiling apatb_mlp.cpp
+   Compiling apatb_mlp_ir.ll
+   Generating cosim.tv.exe
+INFO: [COSIM-302] Starting C TB testing ... 
+INFO: [COSIM-333] Generating C post check test bench ...
+INFO: [COSIM-12] Generating RTL test bench ...
+INFO: [COSIM-1] *** C/RTL co-simulation file generation completed. ***
+INFO: [COSIM-323] Starting verilog simulation. 
+INFO: [COSIM-15] Starting XSIM ...
+INFO: [COSIM-316] Starting C post checking ...
+FORMAL + RELOAD TEST PASS: 0 failures
+
+D:\FPGA\ECE481\mlp_formal\B0\build\hls_B0\solution1\sim\verilog>set PATH= 
+
+D:\FPGA\ECE481\mlp_formal\B0\build\hls_B0\solution1\sim\verilog>call D:/Xilinx/Vivado/2022.1/bin/xelab xil_defaultlib.apatb_mlp_top glbl -Oenable_linking_all_libraries  -prj mlp.prj -L smartconnect_v1_0 -L axi_protocol_checker_v1_1_12 -L axi_protocol_checker_v1_1_13 -L axis_protocol_checker_v1_1_11 -L axis_protocol_checker_v1_1_12 -L xil_defaultlib -L unisims_ver -L xpm  -L floating_point_v7_0_20 -L floating_point_v7_1_14 --lib "ieee_proposed=./ieee_proposed" -s mlp  
+Vivado Simulator v2022.1.2
+Copyright 1986-1999, 2001-2022 Xilinx, Inc. All Rights Reserved.
+Running: D:/Xilinx/Vivado/2022.1/bin/unwrapped/win64.o/xelab.exe xil_defaultlib.apatb_mlp_top glbl -Oenable_linking_all_libraries -prj mlp.prj -L smartconnect_v1_0 -L axi_protocol_checker_v1_1_12 -L axi_protocol_checker_v1_1_13 -L axis_protocol_checker_v1_1_11 -L axis_protocol_checker_v1_1_12 -L xil_defaultlib -L unisims_ver -L xpm -L floating_point_v7_0_20 -L floating_point_v7_1_14 --lib ieee_proposed=./ieee_proposed -s mlp 
+Multi-threading is on. Using 14 slave threads.
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/FPGA/ECE481/mlp_formal/B0/build/hls_B0/solution1/sim/verilog/glbl.v" into library work
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/FPGA/ECE481/mlp_formal/B0/build/hls_B0/solution1/sim/verilog/AESL_axi_slave_CTRL.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_slave_CTRL
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/FPGA/ECE481/mlp_formal/B0/build/hls_B0/solution1/sim/verilog/mlp.autotb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module apatb_mlp_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/FPGA/ECE481/mlp_formal/B0/build/hls_B0/solution1/sim/verilog/mlp.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mlp
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/FPGA/ECE481/mlp_formal/B0/build/hls_B0/solution1/sim/verilog/mlp_CTRL_s_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mlp_CTRL_s_axi
+INFO: [VRFC 10-311] analyzing module mlp_CTRL_s_axi_ram
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/FPGA/ECE481/mlp_formal/B0/build/hls_B0/solution1/sim/verilog/mlp_mac_muladd_16ns_16ns_35ns_35_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mlp_mac_muladd_16ns_16ns_35ns_35_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module mlp_mac_muladd_16ns_16ns_35ns_35_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/FPGA/ECE481/mlp_formal/B0/build/hls_B0/solution1/sim/verilog/mlp_mlp_lut_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mlp_mlp_lut_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/FPGA/ECE481/mlp_formal/B0/build/hls_B0/solution1/sim/verilog/mlp_mul_32s_16ns_48_2_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mlp_mul_32s_16ns_48_2_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/FPGA/ECE481/mlp_formal/B0/build/hls_B0/solution1/sim/verilog/mlp_w_V_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mlp_w_V_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/FPGA/ECE481/mlp_formal/B0/build/hls_B0/solution1/sim/verilog/mlp_w_V_RAM_AUTO_1R1W_ram.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mlp_w_V_RAM_AUTO_1R1W_ram
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/FPGA/ECE481/mlp_formal/B0/build/hls_B0/solution1/sim/verilog/dataflow_monitor.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module dataflow_monitor
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package xil_defaultlib.$unit_dataflow_monitor_sv
+Compiling module xil_defaultlib.mlp_w_V_RAM_AUTO_1R1W_ram
+Compiling module xil_defaultlib.mlp_w_V_RAM_AUTO_1R1W
+Compiling module xil_defaultlib.mlp_mlp_lut_ROM_AUTO_1R
+Compiling module xil_defaultlib.mlp_CTRL_s_axi_ram(MEM_TYPE="2P"...
+Compiling module xil_defaultlib.mlp_CTRL_s_axi_ram(DEPTH=64)
+Compiling module xil_defaultlib.mlp_CTRL_s_axi_ram(MEM_TYPE="2P"...
+Compiling module xil_defaultlib.mlp_CTRL_s_axi
+Compiling module xil_defaultlib.mlp_mul_32s_16ns_48_2_1(NUM_STAG...
+Compiling module xil_defaultlib.mlp_mac_muladd_16ns_16ns_35ns_35...
+Compiling module xil_defaultlib.mlp_mac_muladd_16ns_16ns_35ns_35...
+Compiling module xil_defaultlib.mlp
+Compiling module xil_defaultlib.AESL_axi_slave_CTRL
+WARNING: [XSIM 43-3373] "D:/FPGA/ECE481/mlp_formal/B0/build/hls_B0/solution1/sim/verilog/AESL_axi_slave_CTRL.v" Line 1196. System function $fread is used as system task. This system function should have a LHS e.g. x=$fread().
+WARNING: [XSIM 43-3373] "D:/FPGA/ECE481/mlp_formal/B0/build/hls_B0/solution1/sim/verilog/AESL_axi_slave_CTRL.v" Line 1205. System function $fread is used as system task. This system function should have a LHS e.g. x=$fread().
+WARNING: [XSIM 43-3373] "D:/FPGA/ECE481/mlp_formal/B0/build/hls_B0/solution1/sim/verilog/AESL_axi_slave_CTRL.v" Line 1246. System function $fread is used as system task. This system function should have a LHS e.g. x=$fread().
+WARNING: [XSIM 43-3373] "D:/FPGA/ECE481/mlp_formal/B0/build/hls_B0/solution1/sim/verilog/AESL_axi_slave_CTRL.v" Line 1313. System function $fread is used as system task. This system function should have a LHS e.g. x=$fread().
+WARNING: [XSIM 43-3373] "D:/FPGA/ECE481/mlp_formal/B0/build/hls_B0/solution1/sim/verilog/AESL_axi_slave_CTRL.v" Line 1322. System function $fread is used as system task. This system function should have a LHS e.g. x=$fread().
+WARNING: [XSIM 43-3373] "D:/FPGA/ECE481/mlp_formal/B0/build/hls_B0/solution1/sim/verilog/AESL_axi_slave_CTRL.v" Line 1363. System function $fread is used as system task. This system function should have a LHS e.g. x=$fread().
+Compiling module xil_defaultlib.nodf_module_intf
+Compiling module xil_defaultlib.seq_loop_intf(FSM_WIDTH=22)
+Compiling module xil_defaultlib.dataflow_monitor_1
+Compiling module xil_defaultlib.apatb_mlp_top
+Compiling module work.glbl
+Built simulation snapshot mlp
+
+****** xsim v2022.1.2 (64-bit)
+  **** SW Build 3605665 on Fri Aug  5 22:53:37 MDT 2022
+  **** IP Build 3603185 on Sat Aug  6 04:07:44 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/mlp/xsim_script.tcl
+# xsim {mlp} -autoloadwcfg -tclbatch {mlp.tcl}
+Time resolution is 1 ps
+source mlp.tcl
+## run all
+////////////////////////////////////////////////////////////////////////////////////
+// Inter-Transaction Progress: Completed Transaction / Total Transaction
+// Intra-Transaction Progress: Measured Latency / Latency Estimation * 100%
+//
+// RTL Simulation : "Inter-Transaction Progress" ["Intra-Transaction Progress"] @ "Simulation Time"
+////////////////////////////////////////////////////////////////////////////////////
+// RTL Simulation : 0 / 28 [0.00%] @ "125000"
+// RTL Simulation : 1 / 28 [18.32%] @ "89075000"
+// RTL Simulation : 2 / 28 [18.32%] @ "159305000"
+// RTL Simulation : 3 / 28 [18.32%] @ "230175000"
+// RTL Simulation : 4 / 28 [18.32%] @ "301525000"
+// RTL Simulation : 5 / 28 [18.32%] @ "378715000"
+// RTL Simulation : 6 / 28 [18.32%] @ "511705000"
+// RTL Simulation : 7 / 28 [18.32%] @ "583335000"
+// RTL Simulation : 8 / 28 [18.32%] @ "654685000"
+// RTL Simulation : 9 / 28 [18.32%] @ "731875000"
+// RTL Simulation : 10 / 28 [18.32%] @ "864865000"
+// RTL Simulation : 11 / 28 [18.32%] @ "936495000"
+// RTL Simulation : 12 / 28 [18.32%] @ "1007845000"
+// RTL Simulation : 13 / 28 [18.32%] @ "1085035000"
+// RTL Simulation : 14 / 28 [18.32%] @ "1218025000"
+// RTL Simulation : 15 / 28 [18.32%] @ "1289655000"
+// RTL Simulation : 16 / 28 [18.32%] @ "1361005000"
+// RTL Simulation : 17 / 28 [18.32%] @ "1438195000"
+// RTL Simulation : 18 / 28 [18.32%] @ "1571185000"
+// RTL Simulation : 19 / 28 [18.32%] @ "1642815000"
+// RTL Simulation : 20 / 28 [18.32%] @ "1714165000"
+// RTL Simulation : 21 / 28 [18.32%] @ "1791355000"
+// RTL Simulation : 22 / 28 [18.32%] @ "1924345000"
+// RTL Simulation : 23 / 28 [18.32%] @ "2013855000"
+// RTL Simulation : 24 / 28 [18.32%] @ "2146885000"
+// RTL Simulation : 25 / 28 [18.32%] @ "2235675000"
+// RTL Simulation : 26 / 28 [18.32%] @ "2368705000"
+// RTL Simulation : 27 / 28 [18.32%] @ "2457615000"
+// RTL Simulation : 28 / 28 [100.00%] @ "2527845000"
+////////////////////////////////////////////////////////////////////////////////////
+$finish called at time : 2527905 ns : File "D:/FPGA/ECE481/mlp_formal/B0/build/hls_B0/solution1/sim/verilog/mlp.autotb.v" Line 323
+## quit
+INFO: [Common 17-206] Exiting xsim at Fri Nov 27 11:27:07 2026...
+FORMAL + RELOAD TEST PASS: 0 failures
+INFO: [COSIM-1000] *** C/RTL co-simulation finished: PASS ***

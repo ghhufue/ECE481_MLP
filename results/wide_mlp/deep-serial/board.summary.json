@@ -1,0 +1,77 @@
+{
+  "board_measured": true,
+  "model": [
+    7,
+    64,
+    8,
+    1
+  ],
+  "implementation": "deep-serial",
+  "lanes": 8,
+  "fixture": "dense_64_8",
+  "repeats": 10,
+  "ticks_per_second": 325000000,
+  "sample_comparisons": 2224,
+  "mismatches": 0,
+  "bundle_manifest": {
+    "mlp.bit": "76f2879c28b35eafe604522d66e219d8ceab826495410315c1eb07c0056ecff7",
+    "mlp.elf": "ae5db9b707101a52e1e5003cba15252dc5f5cd42b50781ba6a90ea9d9c6bc196",
+    "mlp.xsa": "5fca7c6871b39d3bce67d1dde62fe6694d8df6f527d7cdafbcb1394fd41f7400",
+    "mlp.map": "2787a24d6a615359f3a8e06cd5d6b94eb843e36b9521674b11dc0ed9e52f6ac9",
+    "mlp_ip.zip": "115632ae6af815e2b7beb993e71c45fcc425159f0a7901e8d7b73d84b4e63213",
+    "ps7_init.tcl": "e55aa09b4586b5229bdf1762a3ac32d4b671a9c9369573f046167866198b2f10"
+  },
+  "by_batch_size": {
+    "1": {
+      "ARM": {
+        "total_us": 6.430769230769231,
+        "input_write_us": 0.0,
+        "start_wait_us": 0.0,
+        "output_read_us": 0.0,
+        "pc_ms": 31.893100000161212
+      },
+      "FPGA": {
+        "total_us": 2.106153846153846,
+        "input_write_us": 0.4969230769230769,
+        "start_wait_us": 1.3923076923076922,
+        "output_read_us": 0.20461538461538462,
+        "pc_ms": 32.04379999988305
+      },
+      "speedup": 3.0533235938641345
+    },
+    "7": {
+      "ARM": {
+        "total_us": 44.28153846153846,
+        "input_write_us": 0.0,
+        "start_wait_us": 0.0,
+        "output_read_us": 0.0,
+        "pc_ms": 48.06430000007822
+      },
+      "FPGA": {
+        "total_us": 7.343076923076923,
+        "input_write_us": 2.88,
+        "start_wait_us": 3.753846153846154,
+        "output_read_us": 0.6984615384615385,
+        "pc_ms": 48.34569999979976
+      },
+      "speedup": 6.030379216425728
+    },
+    "64": {
+      "ARM": {
+        "total_us": 403.64923076923077,
+        "input_write_us": 0.0,
+        "start_wait_us": 0.0,
+        "output_read_us": 0.0,
+        "pc_ms": 255.85335000005216
+      },
+      "FPGA": {
+        "total_us": 56.315384615384616,
+        "input_write_us": 25.726153846153846,
+        "start_wait_us": 25.395384615384614,
+        "output_read_us": 5.1984615384615385,
+        "pc_ms": 255.98600000012084
+      },
+      "speedup": 7.167654691981969
+    }
+  }
+}

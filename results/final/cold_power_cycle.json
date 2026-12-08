@@ -1,0 +1,17 @@
+{
+  "confirmed_by": "User message: powered off about5seconds and powered on",
+  "verified_at": "2026-11-25T19:36:12.711148+08:00",
+  "variant": "B1",
+  "uart": "COM10",
+  "demo_log": "results\\demo\\20261125_193526",
+  "comparisons": 640,
+  "mismatches": 0,
+  "official_accuracy": "27/64",
+  "artifact_sha256": {
+    "mlp.bit": "39b7dd69645acf470d8d3dd417905e27e5d382491ae2435cae643fa7cb625dcc",
+    "mlp.xsa": "29ad7ff482319912014b546639e80899fd4238a4a0ea37627b8eae6853a36067",
+    "mlp.elf": "0fa819322f9bc5abe538917f9cfcdb4442abf69db0e67c497928751e1c1a7560",
+    "ps7_init.tcl": "e55aa09b4586b5229bdf1762a3ac32d4b671a9c9369573f046167866198b2f10"
+  },
+  "scope": "Historical 2026-11-25 model; executable hashes unchanged. Not a new-model cold replay."
+}

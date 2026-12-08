@@ -1,0 +1,8 @@
+2026-11-25 final acceptance audit: Codex read the supplied course requirements
+and existing source/build/measurement evidence, checked retained UART records
+against 38,400 CSV rows, verified frozen hashes and source consistency, and
+created scripts/audit_acceptance.py, results/final/acceptance_integrity.json,
+results/final/ACCEPTANCE_AUDIT.md and docs/SOURCE_ATTRIBUTION.txt.
+No model, frozen program/hardware artifact, original measurement, or existing
+technical_snapshot.zip was changed. No build or board test was repeated.
+This is an addendum to docs/AI_USAGE.txt, to be included in S9 disclosure.

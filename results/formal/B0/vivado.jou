@@ -1,0 +1,13 @@
+#-----------------------------------------------------------
+# Vivado v2022.1.2 (64-bit)
+# SW Build 3605665 on Fri Aug  5 22:53:37 MDT 2022
+# IP Build 3603185 on Sat Aug  6 04:07:44 MDT 2022
+# Start of session at: Wed Nov 25 17:40:18 2026
+# Process ID: 21696
+# Current directory: D:/FPGA/ECE481/Final Project
+# Command line: vivado.exe -mode batch -source D:\FPGA\ECE481\mlp_formal\B0\vivado\scripts\build.tcl -log D:\FPGA\ECE481\Final Project\results\formal\B0\vivado_native.log -journal D:\FPGA\ECE481\Final Project\results\formal\B0\vivado.jou
+# Log file: D:/FPGA/ECE481/Final Project/results/formal/B0/vivado_native.log
+# Journal file: D:\FPGA\ECE481\Final Project\results\formal\B0\vivado.jou
+# Running On: KEVVIN, OS: Windows, CPU Frequency: 3793 MHz, CPU Physical cores: 16, Host memory: 16435 MB
+#-----------------------------------------------------------
+source {D:\FPGA\ECE481\mlp_formal\B0\vivado\scripts\build.tcl}

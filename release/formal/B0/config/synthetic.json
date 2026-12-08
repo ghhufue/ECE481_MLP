@@ -1,0 +1,28 @@
+{
+  "provenance": "SYNTHETIC_ONLY_NOT_INSTRUCTOR_MODEL",
+  "bits": 16,
+  "frac": 8,
+  "threshold": 128,
+  "equal_positive": true,
+  "preprocess": {
+    "mode": "identity",
+    "offset": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+MLP2 UART, 115200 8N1, ASCII newline, CR ignored, max line511 characters.
+PING -> PONG MLP2 bits frac ticks_per_second
+W <19 raw unsigned0..255 weights> -> OK W. Atomic command-level PS+PL weight loading.
+R <mode0=SOFT,1=HARD> <nonnegative batch_id> <n1..64> 128 1
+-> OK DATA; send n lines of seven raw unsigned0..255 input integers unchanged.
+-> n lines Y batch_id sample_index score label; then T batch_id ARM_timer_ticks.
+Threshold/equality fields must be exactly128/1; other values rejected. Output score may exceed255; never truncate it to8 bits.
+First dataset case is official model; other weight sets are diagnostic only, including constant output128 to test equality.
+5-second line timeout,1-second HW polling timeout. ERR responses abort Host run. On malformed/truncated UART transfer, wait for outstanding transfer timeout and reload before retry. After HW timeout reset/reload matching package.
+SOFT includes computation; HARD includes AXI inputs/start/poll/read. Both exclude UART and weight upload. PC timer includes UART. I/D caches enabled, -O2.

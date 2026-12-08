@@ -1,0 +1,24 @@
+{
+  "audit_date": "2026-11-27",
+  "scope": "Existing evidence only; no rebuild or board retest",
+  "frozen_manifest_entries": 38,
+  "frozen_manifest": "PASS",
+  "unchanged_source_files_checked": 13,
+  "snapshot_files": 290,
+  "snapshot_hash_location": "release/final/snapshot_sha256.json",
+  "snapshot_crc": "PASS",
+  "board": {
+    "B0": {
+      "csv_rows_matched_to_raw_UART": 19200,
+      "mismatches": 0,
+      "artifact_provenance": "PASS"
+    },
+    "B1": {
+      "csv_rows_matched_to_raw_UART": 19200,
+      "mismatches": 0,
+      "artifact_provenance": "PASS"
+    }
+  },
+  "five_HLS_log_checks": "PASS",
+  "cold_replay_provenance": "PASS for identical executables; historical 2026-11-25 model"
+}

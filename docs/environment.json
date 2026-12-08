@@ -1,0 +1,12 @@
+{
+  "python": "C:\\Users\\banam\\anaconda3\\python.exe",
+  "python_version": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "vivado": "2022.1.2 (SW Build 3605665)",
+  "hls": "2022.1.2",
+  "vitis": "2022.1",
+  "part": "xc7z020clg400-1",
+  "target_clock_ns": 10,
+  "build_root": "D:\\FPGA\\ECE481\\mlp_build",
+  "ref_unchanged": true
+}

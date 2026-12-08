@@ -1,0 +1,30 @@
+{
+  "Ref\\ECE4810J_FA26_Final_Project.pdf": {
+    "sha256": "1d1cdcde70ad568b32fe6d18e9f91dfb0ef44b7780e9abf3db368ffc4dc3bdb6",
+    "bytes": 1316203
+  },
+  "Ref\\ECE481_MLP_Project_Plan.md": {
+    "sha256": "c2c1f8c7fadcd7b5626617a8380074d79fce76decfa9259f3bab084440eb538d",
+    "bytes": 33952
+  },
+  "Ref\\Starter\\labels.csv": {
+    "sha256": "a23c35be9ea40f1013d4cafeb6e0a66c0a2e8559ee859efa977c35c5e5159717",
+    "bytes": 128
+  },
+  "Ref\\Starter\\sigmoid.csv": {
+    "sha256": "386e3fbe918983fd7110cf029f493fb0046707ed724fdae8f450511143c82e91",
+    "bytes": 914
+  },
+  "Ref\\Starter\\w_hid.csv": {
+    "sha256": "fce62fb269199e4fc3b9cf1ed97e8fc92a0995d72828ba3e605cb55bb1d47874",
+    "bytes": 43
+  },
+  "Ref\\Starter\\w_out.csv": {
+    "sha256": "2825fa8818c19b13074379524b37144c70376137b957797a81283710bce3ccb6",
+    "bytes": 10
+  },
+  "Ref\\Starter\\X.csv": {
+    "sha256": "3f2308115c145f75b82bc365c7fca1dc1d795fd1716a9a71221f3a0ad6b32a3c",
+    "bytes": 3375
+  }
+}

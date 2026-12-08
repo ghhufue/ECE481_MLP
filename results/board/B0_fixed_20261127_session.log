@@ -1,0 +1,98 @@
+Bundle verified D:\FPGA\ECE481\Final Project\release\formal\B0
+  1  APU
+     2  ARM Cortex-A9 MPCore #0 (Running)
+     3  ARM Cortex-A9 MPCore #1 (Running)
+  4  xc7z020
+MLP ELF started; validate UART and DDR on actual board.
+Board mismatches: 0
+{
+  "board_measured": true,
+  "sample_comparisons": 6400,
+  "mismatches": 0,
+  "by_batch_length": {
+    "1": {
+      "0": {
+        "batches": 640,
+        "arm_median_seconds": 3.3846153846153845e-07,
+        "arm_min_seconds": 3.3846153846153845e-07,
+        "arm_max_seconds": 4.4615384615384615e-07,
+        "pc_median_seconds": 0.03193414999986999
+      },
+      "1": {
+        "batches": 640,
+        "arm_median_seconds": 3.8676923076923075e-06,
+        "arm_min_seconds": 3.7907692307692306e-06,
+        "arm_max_seconds": 3.910769230769231e-06,
+        "pc_median_seconds": 0.03194565000012517
+      },
+      "soft_over_hard_median_speedup": 0.08750994431185362
+    }
+  }
+}
+Board mismatches: 0
+{
+  "board_measured": true,
+  "sample_comparisons": 6400,
+  "mismatches": 0,
+  "by_batch_length": {
+    "1": {
+      "0": {
+        "batches": 10,
+        "arm_median_seconds": 3.353846153846154e-07,
+        "arm_min_seconds": 3.138461538461538e-07,
+        "arm_max_seconds": 3.8153846153846153e-07,
+        "pc_median_seconds": 0.03058459999988372
+      },
+      "1": {
+        "batches": 10,
+        "arm_median_seconds": 3.8769230769230766e-06,
+        "arm_min_seconds": 3.6984615384615384e-06,
+        "arm_max_seconds": 3.92e-06,
+        "pc_median_seconds": 0.030440550000093936
+      },
+      "soft_over_hard_median_speedup": 0.08650793650793652
+    },
+    "7": {
+      "0": {
+        "batches": 90,
+        "arm_median_seconds": 1.88e-06,
+        "arm_min_seconds": 1.8553846153846155e-06,
+        "arm_max_seconds": 1.9969230769230768e-06,
+        "pc_median_seconds": 0.047979000000168526
+      },
+      "1": {
+        "batches": 90,
+        "arm_median_seconds": 1.859076923076923e-05,
+        "arm_min_seconds": 1.8556923076923078e-05,
+        "arm_max_seconds": 1.8633846153846154e-05,
+        "pc_median_seconds": 0.04796665000003486
+      },
+      "soft_over_hard_median_speedup": 0.10112545514730222
+    }
+  }
+}
+Board mismatches: 0
+{
+  "board_measured": true,
+  "sample_comparisons": 6400,
+  "mismatches": 0,
+  "by_batch_length": {
+    "64": {
+      "0": {
+        "batches": 10,
+        "arm_median_seconds": 1.627076923076923e-05,
+        "arm_min_seconds": 1.6255384615384615e-05,
+        "arm_max_seconds": 1.629230769230769e-05,
+        "pc_median_seconds": 0.2395798500001547
+      },
+      "1": {
+        "batches": 10,
+        "arm_median_seconds": 0.00015947076923076924,
+        "arm_min_seconds": 0.00015944307692307693,
+        "arm_max_seconds": 0.00015951384615384614,
+        "pc_median_seconds": 0.23939114999984668
+      },
+      "soft_over_hard_median_speedup": 0.10202979084664658
+    }
+  }
+}

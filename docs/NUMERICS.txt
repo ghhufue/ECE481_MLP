@@ -1,0 +1,2 @@
+Current numerical contract: docs/FORMAL_NUMERICS.txt (2026-11-25).
+The previous synthetic contract is preserved in archive/synthetic_20261124.zip.

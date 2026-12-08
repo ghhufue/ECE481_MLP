@@ -1,0 +1,37 @@
+{
+  "X.csv": {
+    "rows": 64,
+    "cols": 7,
+    "min": 0,
+    "max": 252,
+    "sha256": "0babd3515b97e70d1b9419a337fd4028b2224d6c890d13fd71e9df8b206e044b"
+  },
+  "w_hid.csv": {
+    "rows": 8,
+    "cols": 2,
+    "min": 8,
+    "max": 45,
+    "sha256": "82f50097bdff487d0ef82c569a19153c8545828ba676bc42ad1458a58ff29498"
+  },
+  "w_out.csv": {
+    "rows": 3,
+    "cols": 1,
+    "min": 10,
+    "max": 120,
+    "sha256": "b28bce27e776b033e539e7bc0cf336522aecc8bde3ef2614b8ffdc2d48ef1aa8"
+  },
+  "sigmoid.csv": {
+    "rows": 1,
+    "cols": 256,
+    "min": 12,
+    "max": 243,
+    "sha256": "386e3fbe918983fd7110cf029f493fb0046707ed724fdae8f450511143c82e91"
+  },
+  "labels.csv": {
+    "rows": 64,
+    "cols": 1,
+    "min": 0,
+    "max": 1,
+    "sha256": "c637b01a11030b7264b083cfcbb0ea8a9677d7e5def8c1e867c93c946a023d9d"
+  }
+}

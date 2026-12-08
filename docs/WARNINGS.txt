@@ -1,0 +1,2 @@
+Current warning review: docs/FORMAL_WARNINGS.txt.
+Previous synthetic logs and warnings are retained in archive.

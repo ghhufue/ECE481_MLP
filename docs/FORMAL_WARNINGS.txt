@@ -1,0 +1,7 @@
+2026-11-25 formal warning review:
+- Retained known PS DDR skew -0.009/-0.033 from successful Lab2. Board DDR verification pending.
+- HLS B1 and reduced precision outer loops cannot flatten; inner MAC pipeline remains the intended optimization. No claim of II=1 for entire samples.
+- XSIM vendor testbench $fread-as-task and HLS gmp redefinition warnings do not cause C/RTL mismatches; all five pass.
+- HLS-generated driver uses u64 Ctrl_BaseAddress on ARM32. Byte helper casts warn about integer-to-pointer width; actual assigned address is 0x40000000 (<2^32), and application uses Words APIs. Unused Mask warning comes from vendor interrupt helper; application polls ap_done. No driver edits or warning suppression.
+- Routing DRC may recommend DSP pipeline registers; timing acceptance checks max and min slack. Reports remain authoritative.
+- No physical board test has been performed in this task.

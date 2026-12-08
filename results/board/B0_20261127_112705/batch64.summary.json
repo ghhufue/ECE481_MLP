@@ -1,0 +1,24 @@
+{
+  "board_measured": true,
+  "sample_comparisons": 6400,
+  "mismatches": 0,
+  "by_batch_length": {
+    "64": {
+      "0": {
+        "batches": 10,
+        "arm_median_seconds": 1.627076923076923e-05,
+        "arm_min_seconds": 1.6255384615384615e-05,
+        "arm_max_seconds": 1.629230769230769e-05,
+        "pc_median_seconds": 0.2395798500001547
+      },
+      "1": {
+        "batches": 10,
+        "arm_median_seconds": 0.00015947076923076924,
+        "arm_min_seconds": 0.00015944307692307693,
+        "arm_max_seconds": 0.00015951384615384614,
+        "pc_median_seconds": 0.23939114999984668
+      },
+      "soft_over_hard_median_speedup": 0.10202979084664658
+    }
+  }
+}

@@ -1,0 +1,6 @@
+variant,correct,total,accuracy,classification_errors,score_mismatches_vs_B0,label_changes_vs_B0,MAE_raw,RMSE_raw,max_error_raw,hls_cycles,hls_period_ns,cosim,LUT,FF,DSP,BRAM_18K,implemented_WNS_ns,implemented_WHS_ns,routed_LUT,routed_FF,routed_DSP,routed_BRAM_tiles,non_dominated,board_tested,SOFT_measured_us_batch64,SOFT_measured_samples_per_s,HARD_HLS_measured_us_batch64,HARD_HLS_measured_samples_per_s,measured_SOFT_over_HARD_speedup
+B0,64,64,1.0,0,0,0,0.0,0.0,0,6277,6.939,PASS,1414,1316,5,5,2.52,0.055,1067.0,1101.0,5.0,3.0,False,True,16.27076923076923,3933434.190620273,159.47076923076924,401327.46777803503,0.10202979084664658
+B1,64,64,1.0,0,0,0,0.0,0.0,0,2885,6.835,PASS,1129,849,3,5,2.531,0.048,956.0,929.0,3.0,3.0,True,True,16.244615384615386,3939767.0233923662,123.01076923076926,520279.6503120426,0.13205848143377064
+B2,64,64,1.0,0,0,0,0.0,0.0,0,1859,6.912,PASS,2061,1971,11,5,,,,,,,True,False,,,,,
+Q12,64,64,1.0,0,64,0,12.109375,12.30281979872907,16,2885,6.835,PASS,1115,802,3,5,,,,,,,True,False,,,,,
+Q8,32,64,0.5,32,64,32,82.859375,86.86043043296527,121,2885,6.953,PASS,1101,754,3,5,,,,,,,True,False,,,,,

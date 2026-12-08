@@ -1,0 +1,229 @@
+[
+  {
+    "variant": "B0",
+    "correct": 64,
+    "total": 64,
+    "accuracy": 1.0,
+    "classification_errors": 0,
+    "score_mismatches_vs_B0": 0,
+    "label_changes_vs_B0": 0,
+    "MAE_raw": 0.0,
+    "RMSE_raw": 0.0,
+    "max_error_raw": 0,
+    "hls_cycles": 6277,
+    "hls_period_ns": 6.939,
+    "cosim": "PASS",
+    "LUT": 1414,
+    "FF": 1316,
+    "DSP": 5,
+    "BRAM_18K": 5,
+    "implemented_WNS_ns": 2.52,
+    "implemented_WHS_ns": 0.055,
+    "routed_LUT": 1067.0,
+    "routed_FF": 1101.0,
+    "routed_DSP": 5.0,
+    "routed_BRAM_tiles": 3.0,
+    "non_dominated": false
+  },
+  {
+    "variant": "B1",
+    "correct": 64,
+    "total": 64,
+    "accuracy": 1.0,
+    "classification_errors": 0,
+    "score_mismatches_vs_B0": 0,
+    "label_changes_vs_B0": 0,
+    "MAE_raw": 0.0,
+    "RMSE_raw": 0.0,
+    "max_error_raw": 0,
+    "hls_cycles": 2885,
+    "hls_period_ns": 6.835,
+    "cosim": "PASS",
+    "LUT": 1129,
+    "FF": 849,
+    "DSP": 3,
+    "BRAM_18K": 5,
+    "implemented_WNS_ns": 2.531,
+    "implemented_WHS_ns": 0.048,
+    "routed_LUT": 956.0,
+    "routed_FF": 929.0,
+    "routed_DSP": 3.0,
+    "routed_BRAM_tiles": 3.0,
+    "non_dominated": true
+  },
+  {
+    "variant": "B2",
+    "correct": 64,
+    "total": 64,
+    "accuracy": 1.0,
+    "classification_errors": 0,
+    "score_mismatches_vs_B0": 0,
+    "label_changes_vs_B0": 0,
+    "MAE_raw": 0.0,
+    "RMSE_raw": 0.0,
+    "max_error_raw": 0,
+    "hls_cycles": 1859,
+    "hls_period_ns": 6.912,
+    "cosim": "PASS",
+    "LUT": 2061,
+    "FF": 1971,
+    "DSP": 11,
+    "BRAM_18K": 5,
+    "non_dominated": true
+  },
+  {
+    "variant": "Q12",
+    "correct": 64,
+    "total": 64,
+    "accuracy": 1.0,
+    "classification_errors": 0,
+    "score_mismatches_vs_B0": 64,
+    "label_changes_vs_B0": 0,
+    "MAE_raw": 12.109375,
+    "RMSE_raw": 12.30281979872907,
+    "max_error_raw": 16,
+    "hls_cycles": 2885,
+    "hls_period_ns": 6.835,
+    "cosim": "PASS",
+    "LUT": 1115,
+    "FF": 802,
+    "DSP": 3,
+    "BRAM_18K": 5,
+    "non_dominated": true
+  },
+  {
+    "variant": "Q8",
+    "correct": 32,
+    "total": 64,
+    "accuracy": 0.5,
+    "classification_errors": 32,
+    "score_mismatches_vs_B0": 64,
+    "label_changes_vs_B0": 32,
+    "MAE_raw": 82.859375,
+    "RMSE_raw": 86.86043043296527,
+    "max_error_raw": 121,
+    "hls_cycles": 2885,
+    "hls_period_ns": 6.953,
+    "cosim": "PASS",
+    "LUT": 1101,
+    "FF": 754,
+    "DSP": 3,
+    "BRAM_18K": 5,
+    "non_dominated": true
+  }
+]
+{
+  "B0": {
+    "sample_comparisons": 19200,
+    "mismatches": 0,
+    "official_accuracy": "64/64",
+    "weight_sets": 5,
+    "batch_sizes": [
+      1,
+      7,
+      64
+    ],
+    "repeats": 10
+  },
+  "B1": {
+    "sample_comparisons": 19200,
+    "mismatches": 0,
+    "official_accuracy": "64/64",
+    "weight_sets": 5,
+    "batch_sizes": [
+      1,
+      7,
+      64
+    ],
+    "repeats": 10
+  }
+}
+[{'variant': 'B0', 'configured_batch': 64, 'actual_batch': 64, 'mode': 'SOFT', 'batches': 10, 'arm_median_us': 16.27076923076923, 'arm_min_us': 16.255384615384614, 'arm_max_us': 16.29230769230769, 'arm_p95_us': 16.29230769230769, 'samples_per_second': 3933434.190620273, 'pc_median_ms': 239.5798500001547, 'pc_samples_per_second': 267.13431868313916, 'soft_over_this_arm_speedup': 1.0}, {'variant': 'B0', 'configured_batch': 64, 'actual_batch': 64, 'mode': 'HARD_HLS', 'batches': 10, 'arm_median_us': 159.47076923076924, 'arm_min_us': 159.44307692307692, 'arm_max_us': 159.51384615384615, 'arm_p95_us': 159.51384615384615, 'samples_per_second': 401327.46777803503, 'pc_median_ms': 239.39114999984668, 'pc_samples_per_second': 267.344887227623, 'soft_over_this_arm_speedup': 0.10202979084664658}, {'variant': 'B1', 'configured_batch': 64, 'actual_batch': 64, 'mode': 'SOFT', 'batches': 10, 'arm_median_us': 16.244615384615386, 'arm_min_us': 16.236923076923077, 'arm_max_us': 16.276923076923076, 'arm_p95_us': 16.276923076923076, 'samples_per_second': 3939767.0233923662, 'pc_median_ms': 239.32119999994939, 'pc_samples_per_second': 267.4230281312877, 'soft_over_this_arm_speedup': 1.0}, {'variant': 'B1', 'configured_batch': 64, 'actual_batch': 64, 'mode': 'HARD_HLS', 'batches': 10, 'arm_median_us': 123.01076923076926, 'arm_min_us': 122.94461538461539, 'arm_max_us': 123.02769230769232, 'arm_p95_us': 123.02769230769232, 'samples_per_second': 520279.6503120426, 'pc_median_ms': 239.27985000000263, 'pc_samples_per_second': 267.4692415596186, 'soft_over_this_arm_speedup': 0.13205848143377064}]
+Frozen B1 bit/XSA/ELF/PS init unchanged from tested release
+Bundle verified D:\FPGA\ECE481\Final Project\release\final\B1
+  1  APU
+     2  ARM Cortex-A9 MPCore #0 (Running)
+     3  ARM Cortex-A9 MPCore #1 (Running)
+  4  xc7z020
+MLP ELF started; validate UART and DDR on actual board.
+Board mismatches: 0
+sample  SOFT  HARD  predicted  label
+     0    61    61          0      0
+     1    63    63          0      0
+     2    68    68          0      0
+     3    63    63          0      0
+     4   187   187          1      1
+     5    56    56          0      0
+     6   188   188          1      1
+     7    76    76          0      0
+     8    82    82          0      0
+     9   174   174          1      1
+    10   160   160          1      1
+    11   179   179          1      1
+    12    67    67          0      0
+    13    70    70          0      0
+    14    73    73          0      0
+    15   181   181          1      1
+    16    56    56          0      0
+    17   181   181          1      1
+    18   186   186          1      1
+    19    82    82          0      0
+    20    76    76          0      0
+    21    58    58          0      0
+    22   176   176          1      1
+    23    59    59          0      0
+    24    64    64          0      0
+    25    66    66          0      0
+    26   185   185          1      1
+    27   192   192          1      1
+    28   157   157          1      1
+    29   167   167          1      1
+    30   188   188          1      1
+    31    62    62          0      0
+    32   170   170          1      1
+    33    69    69          0      0
+    34    59    59          0      0
+    35    48    48          0      0
+    36    51    51          0      0
+    37   169   169          1      1
+    38   187   187          1      1
+    39   169   169          1      1
+    40   181   181          1      1
+    41   182   182          1      1
+    42   177   177          1      1
+    43   169   169          1      1
+    44    52    52          0      0
+    45   184   184          1      1
+    46   175   175          1      1
+    47    60    60          0      0
+    48    61    61          0      0
+    49   181   181          1      1
+    50    56    56          0      0
+    51    55    55          0      0
+    52    64    64          0      0
+    53    53    53          0      0
+    54   184   184          1      1
+    55    77    77          0      0
+    56   190   190          1      1
+    57   195   195          1      1
+    58    73    73          0      0
+    59   182   182          1      1
+    60   184   184          1      1
+    61   182   182          1      1
+    62   171   171          1      1
+    63    54    54          0      0
+Official accuracy: 64 /64; threshold >=128
+All 640 score/label comparisons passed; five runtime weight sets in one bitstream.
+SOFT batch64 ARM elapsed us: 16.249230769230767
+HARD_HLS batch64 ARM elapsed us: 123.00923076923078
+NOTE: this is a demo replay; final performance statistics use the repeated benchmark runs.
+DEMO PASS: D:\FPGA\ECE481\Final Project/results/demo/20261127_113708
+2026-11-27 BOARD ACCEPTANCE
+S6 COMPLETE: Arty Z7-20 xc7z020, COM10 FTDI0403:6010; both B0/B1 JTAG downloads, PS/DDR initialization and UART inference succeeded. 19,200 comparisons per design, 38,400 total, zero score/label mismatches. Five runtime weight sets, batch1/7/64, ten repeats per mode. Independent direct-CSV calculation verified64/64 (100%); instructor updated weights/labels; numerical rules and threshold unchanged.
+S7 COMPLETE for selected technical scope: five-point offline precision/architecture DSE plus actual B0/B1 measurements. Official batch64 SOFT median 16.244615 us; B0 HARD 159.470769 us; B1 HARD 123.010769 us. B1 SOFT/HARD speedup=0.132058x (FPGA invocation is slower than ARM). B0/B1 hardware speedup=1.296397x. Full throughput, min/max/p95, PC roundtrip in results/final/board_performance.csv.
+Measurement boundary: ARM650MHz, global timer325MHz, PL100MHz, -O2, I/D Cache enabled. SOFT computation vs HARD AXI write/start/poll/read; both exclude weight loading/UART. PC measurements include full request/data/results. Global timer overhead not subtracted. Repeated prefixes are not independent accuracy samples.
+S8 TECHNICAL FREEZE: release/final/B1 contains byte-identical tested bit/XSA/ELF and hashes; demo/run_demo.ps1 successfully reloads and verifies640 outputs across five weight sets. Physical power-cycle verification: False. Demo log: results\demo\20261127_113708.
+Recommendation: retain B1 as course HLS architecture (less area and faster than B0), use SOFT for maximum performance on this small7-2-1 workload. B2 is HLS-only: more DSP for lower kernel estimate; no board speedup claim. Q12 changes scores, Q8 collapses labels tozero (32/64); neither substitutes for exact official model.
+Remaining: formal Report/PPT, team contribution/peer forms, demo video not produced per current scope. No board power measurement or exhaustive DDR stress test; no claim of either. Physical cold replay was not repeated for the new model; prior identical executable cold replay remains archived.
+
+New model finalization PASS; executable hashes unchanged.

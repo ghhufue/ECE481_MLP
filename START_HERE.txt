@@ -1,0 +1,13 @@
+组员验证请先阅读 handoff/START_HERE.md。
+
+解压整个文件夹到短英文路径，在本文件所在目录打开PowerShell。
+无需重新综合即可使用已有冻结bit/ELF完成Arty Z7-20板上验证。
+
+1. python -m pip install -r handoff/requirements-board.txt
+2. python handoff/verify_package.py
+3. powershell -ExecutionPolicy Bypass -File handoff/verify.ps1 -Mode Check -ToolBin C:/Xilinx/Vitis/2022.1/bin
+4. 按指南接好板后，将 -Mode Check 改为 -Mode Demo 或 -Mode Full。
+
+ToolBin改为本机Vitis 2022.1的bin目录；COM端口可自动识别或用-Port COMx指定。
+完整步骤、复现构建、预期结果、故障定位和未完成文书交付均见handoff/START_HERE.md。
+旧README中的作者D盘路径仅作历史参考；跨机器执行使用handoff入口。

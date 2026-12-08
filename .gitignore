@@ -1,0 +1,16 @@
+/.codex-finalizer/
+/.Xil/
+/.pytest_cache/
+/.venv/
+/build/
+/live_demo/
+/results/peer/
+
+*.py[cod]
+__pycache__/
+
+# These two files are covered by the frozen handoff checksums.
+!/release/final/B1/host/__pycache__/
+!/release/final/B1/host/__pycache__/serial_client.cpython-313.pyc
+!/release/final/B1/reference/__pycache__/
+!/release/final/B1/reference/__pycache__/generate.cpython-313.pyc

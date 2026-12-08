@@ -1,0 +1,26 @@
+[
+  {
+    "device": "COM4",
+    "description": "\u84dd\u7259\u94fe\u63a5\u4e0a\u7684\u6807\u51c6\u4e32\u884c (COM4)",
+    "vid": null,
+    "pid": null,
+    "serial_number": null,
+    "hwid": "BTHENUM\\{00001101-0000-1000-8000-00805F9B34FB}_VID&000105D6_PID&000A\\9&1070C6DA&0&44FB76222B18_C00000000"
+  },
+  {
+    "device": "COM10",
+    "description": "USB Serial Port (COM10)",
+    "vid": 1027,
+    "pid": 24592,
+    "serial_number": "003017B2FF6FB",
+    "hwid": "USB VID:PID=0403:6010 SER=003017B2FF6FB"
+  },
+  {
+    "device": "COM3",
+    "description": "\u84dd\u7259\u94fe\u63a5\u4e0a\u7684\u6807\u51c6\u4e32\u884c (COM3)",
+    "vid": null,
+    "pid": null,
+    "serial_number": null,
+    "hwid": "BTHENUM\\{00001101-0000-1000-8000-00805F9B34FB}_LOCALMFG&0000\\9&1070C6DA&0&000000000000_0000000C"
+  }
+]

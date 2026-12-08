@@ -1,0 +1,2 @@
+# Preserve file bytes across checkouts so the release manifests still verify.
+* -text

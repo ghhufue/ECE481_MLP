@@ -1,0 +1,77 @@
+{
+  "board_measured": true,
+  "model": [
+    7,
+    64,
+    8,
+    1
+  ],
+  "implementation": "deep-pipeline",
+  "lanes": 8,
+  "fixture": "dense_64_8",
+  "repeats": 10,
+  "ticks_per_second": 325000000,
+  "sample_comparisons": 2224,
+  "mismatches": 0,
+  "bundle_manifest": {
+    "mlp.bit": "5628eff6816af53603c40948f39c8c87f630343aabfebc16365617a5d283888e",
+    "mlp.elf": "fbb192b006f8176d23d9ad2cd8d937a4a6e43d73e38615e9d004dd33efc9e762",
+    "mlp.xsa": "47303275a214c4cd860a46e09b10036c6f498bc3289158863abfddaa934adf82",
+    "mlp.map": "50485d9b56945eaf28cfcc0f89591f6b06dab6c40fd8c780c794353aeaeb4c25",
+    "mlp_ip.zip": "e0d83a7df891e3c33b462a756c91f44154983e796467580d0afda67a545f21d2",
+    "ps7_init.tcl": "e55aa09b4586b5229bdf1762a3ac32d4b671a9c9369573f046167866198b2f10"
+  },
+  "by_batch_size": {
+    "1": {
+      "ARM": {
+        "total_us": 6.4169230769230765,
+        "input_write_us": 0.0,
+        "start_wait_us": 0.0,
+        "output_read_us": 0.0,
+        "pc_ms": 31.864699999914592
+      },
+      "FPGA": {
+        "total_us": 2.1169230769230767,
+        "input_write_us": 0.5030769230769231,
+        "start_wait_us": 1.4123076923076923,
+        "output_read_us": 0.20923076923076922,
+        "pc_ms": 32.05825000009099
+      },
+      "speedup": 3.03125
+    },
+    "7": {
+      "ARM": {
+        "total_us": 44.283076923076926,
+        "input_write_us": 0.0,
+        "start_wait_us": 0.0,
+        "output_read_us": 0.0,
+        "pc_ms": 48.505849999855855
+      },
+      "FPGA": {
+        "total_us": 6.086153846153846,
+        "input_write_us": 2.8923076923076922,
+        "start_wait_us": 2.4861538461538464,
+        "output_read_us": 0.6984615384615385,
+        "pc_ms": 46.852350000108345
+      },
+      "speedup": 7.2760364004044495
+    },
+    "64": {
+      "ARM": {
+        "total_us": 403.6307692307692,
+        "input_write_us": 0.0,
+        "start_wait_us": 0.0,
+        "output_read_us": 0.0,
+        "pc_ms": 255.8925000000727
+      },
+      "FPGA": {
+        "total_us": 42.620000000000005,
+        "input_write_us": 25.724615384615383,
+        "start_wait_us": 11.692307692307692,
+        "output_read_us": 5.2092307692307696,
+        "pc_ms": 256.01129999995464
+      },
+      "speedup": 9.470454463415512
+    }
+  }
+}

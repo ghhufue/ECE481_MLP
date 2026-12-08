@@ -1,0 +1,51 @@
+{
+  "frozen_at": "2026-11-27T11:37:01.594015+08:00",
+  "recommended_hardware": "B1",
+  "recommended_fast_path": "SOFT for this 7-2-1 batch<=64 workload",
+  "board": "Arty Z7-20",
+  "jtag": "xc7z020",
+  "uart": "COM10",
+  "benchmarks": {
+    "runs": {
+      "B0": "results\\board\\B0_20261127_112705",
+      "B1": "results\\board\\B1_20261127_113208"
+    },
+    "checks": {
+      "B0": {
+        "sample_comparisons": 19200,
+        "mismatches": 0,
+        "official_accuracy": "64/64",
+        "weight_sets": 5,
+        "batch_sizes": [
+          1,
+          7,
+          64
+        ],
+        "repeats": 10
+      },
+      "B1": {
+        "sample_comparisons": 19200,
+        "mismatches": 0,
+        "official_accuracy": "64/64",
+        "weight_sets": 5,
+        "batch_sizes": [
+          1,
+          7,
+          64
+        ],
+        "repeats": 10
+      }
+    },
+    "clock": {
+      "arm_hz": 650000000,
+      "global_timer_hz": 325000000,
+      "pl_hz": 100000000
+    },
+    "timing": "SOFT compute vs HARD input/write/start/poll/read. Both exclude UART and weight load; PC includes complete protocol. No timer overhead subtraction. Warmups excluded."
+  },
+  "cold_power_cycle_verified": false,
+  "model": "INSTRUCTOR_FIXED_20261127",
+  "software_reset_demo_passed": true,
+  "demo_log": "results\\demo\\20261127_113708",
+  "cold_power_cycle_disposition": "Not repeated for new model; identical bit/XSA/ELF/PS init passed physical cold replay on 2026-11-25. Historical proof retained separately."
+}
